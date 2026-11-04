@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My_topsecret</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,6 +218,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .sh-h h3{font:700 28px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .opts{display:grid;gap:10px;margin-top:12px}
 .opt{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border:1.5px solid var(--edge);border-radius:12px;min-height:60px;width:100%}
+a.opt{color:inherit;text-decoration:none}
 .opt.pref{background:var(--accent);color:var(--on-accent);box-shadow:3px 3px 0 var(--hard)}
 .opt span{display:grid;gap:1px;min-width:0}
 .opt small{font-size:12.5px;opacity:.75}
@@ -241,7 +244,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* reader (always a black stage, independent of the app theme) */
 #reader{position:fixed;inset:0;z-index:200;background:#000;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}
-#pageImg{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+#pageImg{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;pointer-events:none;-webkit-user-drag:none}
 #dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
 #rprog{position:absolute;left:0;bottom:0;height:3px;width:0;background:#FFC400;z-index:4;transition:width .2s}
 .rbar{position:absolute;left:0;right:0;z-index:5;transition:transform .22s ease,opacity .22s ease;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
@@ -258,8 +261,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 #rrow button .c{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.28)}
 #rrow button:active .c{background:#FFC400;color:#14161D}
 #rrow .ic{width:26px;height:26px}
-#bpanel{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto 10px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.14)}
-#bpanel .ic{width:20px;height:20px}
+#bpanel .ic,#zpanel .ic{width:20px;height:20px}
 #bpanel input{flex:1}
 #reader input[type=range]::-webkit-slider-runnable-track{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.45)}
 #reader input[type=range]::-webkit-slider-thumb{border-color:#14161D;box-shadow:none}
@@ -385,17 +387,71 @@ code{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
   .head{margin-bottom:8px}
   .chips.src{padding-bottom:6px}
 }
+
+/* v0.3.0: reader loupe + fit-to-width, continue strip, sync button, switches, browser */
+#rrow{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;max-width:640px}
+#rrow button{font-size:10.5px;padding:6px 0;min-width:0;white-space:nowrap}
+#rrow button .c{width:44px;height:44px}
+#rrow .ic{width:24px;height:24px}
+#rrow button[aria-pressed=true] .c{background:#FFC400;color:#14161D;border-color:#FFC400}
+#bpanel,#zpanel{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 10px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.14)}
+#zpanel{padding:4px 8px 4px 6px;gap:4px}
+#zpanel input{flex:1;min-width:0}
+#zpanel .zb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+#zpanel .zb:active{background:rgba(255,255,255,.2)}
+#zpanel .zb1{height:34px;padding:0 10px;border-radius:17px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:12.5px;flex:none}
+#zpanel .zb1:active{background:#FFC400;color:#14161D}
+#zval{min-width:3.4ch;text-align:right;font:700 15px/1 var(--f-body);font-variant-numeric:tabular-nums;color:#FFC400;flex:none}
+#reader #zoomr{touch-action:none}
+
+#cont{background:var(--surface);border-top:1.5px solid var(--line)}
+#cont .cbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding-block:5px;text-align:left}
+#cont .cth{width:26px;height:39px;object-fit:cover;border-radius:3px;border:1.5px solid var(--edge);background:var(--surface2);flex:none}
+#cont .ct{flex:1;min-width:0;display:grid;gap:1px}
+#cont .ct small{font:600 10.5px/1.1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cont .ct b{font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cont .car{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);border:1.5px solid var(--edge);flex:none}
+#cont .car .ic{width:18px;height:18px}
+#cont .cbtn:active .car{transform:translate(1px,1px)}
+
+#syncBtn{position:relative;width:34px;min-width:0;margin-inline:-3px}
+#syncBtn[data-s=busy] svg{animation:spin 1.1s linear infinite}
+#syncBtn[data-s=err]::after,#syncBtn[data-s=need]::after{content:"";position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--danger);border:1.5px solid var(--bg)}
+#syncBtn[data-s=ok]::after{content:"";position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#3DBE7A;border:1.5px solid var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tgl{width:52px;height:30px;border-radius:15px;border:1.5px solid var(--edge);background:var(--surface2);position:relative;flex:none}
+.tgl i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--ink);transition:transform .15s}
+.tgl[aria-checked=true]{background:var(--accent)}
+.tgl[aria-checked=true] i{transform:translateX(22px);background:var(--on-accent)}
+.stline{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.stline.err{color:var(--danger)}
+
+.bnav{display:flex;gap:8px;align-items:center;margin:8px 0}
+.bfr{display:block;width:100%;height:calc(var(--vh,600px) - 250px);min-height:300px;border:1.5px solid var(--edge);border-radius:12px;background:#fff}
+.wtabs button span{font-size:13px}
+.cvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.cvpick{display:grid;gap:3px;text-align:left;align-content:start;min-width:0}
+.cvpick img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px;border:1.5px solid var(--edge);background:var(--surface2)}
+.cvpick span{font-size:12px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.cvpick small{font-size:11px;color:var(--muted)}
+.cvpick:active img{outline:3px solid var(--ring);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
 <div id="app">
   <header id="top"><div class="gut in">
-    <div class="brand" aria-label="My_topsecret"><b>My</b><span class="bn">_topsecret</span><span class="ver" id="ver" aria-label="Версия 0.2.1">v0.2.1</span></div>
+    <div class="brand" aria-label="My_topsecret"><b>My</b><span class="bn">_topsecret</span><span class="ver" id="ver" aria-label="Версия 0.3.0">v0.3.0</span></div>
+    <button class="ib" id="syncBtn" data-act="syncinfo" aria-label="Синхронизация" hidden><i data-i="cloud"></i></button>
     <button class="ib" data-act="search" aria-label="Глобальный поиск"><i data-i="search"></i></button>
     <button class="ib" data-act="add" aria-label="Добавить комиксы"><i data-i="plus"></i></button>
   </div></header>
 
   <main id="view" tabindex="-1"></main>
+
+  <div id="cont" hidden><div class="gut in"><button class="cbtn" data-act="contread" aria-label="Продолжить чтение">
+    <img class="cth" id="contImg" alt="" referrerpolicy="no-referrer"><span class="ct"><small id="contPos">Продолжить чтение</small><b id="contTitle"></b></span><span class="car"><i data-i="fwd"></i></span>
+  </button></div></div>
 
   <div id="selbar" hidden><div class="gut in">
     <div id="selN" role="status"></div>
@@ -451,11 +507,14 @@ code{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
   </div>
   <div id="rmenu" class="rbar">
     <div id="bpanel" hidden><i data-i="sun"></i><input id="bright" type="range" min="20" max="100" step="5" value="100" aria-label="Яркость страницы"><i data-i="sun" data-c="on"></i></div>
+    <div id="zpanel" hidden><button class="zb" data-act="rd-zminus" aria-label="Уменьшить"><i data-i="minus"></i></button><input id="zoomr" type="range" min="0" max="1000" step="1" value="0" aria-label="Увеличение от ×1 до ×50"><button class="zb" data-act="rd-zplus" aria-label="Увеличить"><i data-i="plus"></i></button><span id="zval">×1</span><button class="zb1" data-act="rd-zreset" aria-label="Вернуть масштаб ×1">×1</button></div>
     <div id="rrow">
       <button data-act="rd-left" aria-label="Назад"><span class="c"><i data-i="back"></i></span>Назад</button>
       <button data-act="rd-start" aria-label="Открыть сначала"><span class="c"><i data-i="restart"></i></span>Сначала</button>
-      <button data-act="rd-bright" aria-label="Подсветка экрана"><span class="c"><i data-i="sun"></i></span>Подсветка</button>
-      <button data-act="rd-nch" aria-label="Следующая глава"><span class="c"><i data-i="nextch"></i></span>След. глава</button>
+      <button data-act="rd-zoom" aria-label="Лупа: увеличение до ×50" aria-pressed="false"><span class="c"><i data-i="lupa"></i></span>Лупа</button>
+      <button data-act="rd-fit" aria-label="Вписать страницу по ширине экрана" aria-pressed="false"><span class="c"><i data-i="fitw"></i></span>Ширина</button>
+      <button data-act="rd-bright" aria-label="Подсветка экрана"><span class="c"><i data-i="sun"></i></span>Свет</button>
+      <button data-act="rd-nch" aria-label="Следующая глава"><span class="c"><i data-i="nextch"></i></span>След. гл.</button>
       <button data-act="rd-right" aria-label="Вперёд"><span class="c"><i data-i="fwd"></i></span>Вперёд</button>
     </div>
   </div>
@@ -495,7 +554,7 @@ const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pl=(n,a,b,c)=>{const m=n%100,d=n%10;return(m>10&&m<20)?c:d===1?a:(d>1&&d<5)?b:c};
 const AGES=['0+','6+','12+','16+','18+'];
-const APP='My_topsecret',VERSION='0.2.1';
+const APP='My_topsecret',VERSION='0.3.0';
 const FCOLORS=['#FFC400','#FF7A59','#FF5D8F','#B368FF','#5B8DEF','#22B8CF','#3DBE7A','#9BA3B5','#2B2F3A'];
 const FEMOJI=['📁','⭐','❤️','🔥','📚','🦸','🧙','🚀','👾','🤖','🕵️','👻','🐉','⚔️','🏰','🌸','🍜','😂','😱','💥','🎭','🌍','🧪','🎮','🌙','☀️','🐱','🐶','🦊','🍀','💎','🎯','🏆','🔒','🧠','🎨','📥','📨','☁️','🏛️'];
 
@@ -537,7 +596,12 @@ const P={
   dots:'<rect x="4" y="4" width="4.4" height="4.4" rx=".9"/><rect x="9.8" y="4" width="4.4" height="4.4" rx=".9"/><rect x="15.6" y="4" width="4.4" height="4.4" rx=".9"/><rect x="4" y="9.8" width="4.4" height="4.4" rx=".9"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx=".9"/><rect x="15.6" y="9.8" width="4.4" height="4.4" rx=".9"/><rect x="4" y="15.6" width="4.4" height="4.4" rx=".9"/><rect x="9.8" y="15.6" width="4.4" height="4.4" rx=".9"/><rect x="15.6" y="15.6" width="4.4" height="4.4" rx=".9"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   move:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8 14h8M13 11l3 3-3 3"/>',
-  book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/>'
+  book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/>',
+  lupa:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M7.8 10.5h5.4M10.5 7.8v5.4"/>',
+  fitw:'<path d="M3.5 4.5v15M20.5 4.5v15"/><path d="M7.5 12h9M10.5 9l-3 3 3 3M13.5 9l3 3-3 3"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.5-4M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4M20 19v-4h-4"/>',
+  minus:'<path d="M5 12h14"/>'
 };
 const ic=(n,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 const hydrateIcons=(root=document)=>$$('i[data-i]',root).forEach(el=>{el.outerHTML=ic(el.dataset.i,el.dataset.c||'')});
@@ -547,7 +611,9 @@ const LS={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 };
-const prefs=Object.assign({cols:2,view:'covers',storage:'device',theme:null,rtl:false,clientId:'',driveName:'',bright:100,hint:false,seeded:false,dest:'auto',tg:{token:'',bot:'',chatId:0,offset:0,code:'',pending:[]}},LS.get('mycomic.prefs',{}));
+const prefs=Object.assign({cols:2,view:'covers',storage:'device',theme:null,rtl:false,clientId:'',driveName:'',bright:100,hint:false,seeded:false,dest:'auto',
+  fitW:false,setT:0,autoCover:true,sync:true,tgAuto:true,proxy:'',proxyKey:'',driveEmail:'',gRefresh:'',syncFolderId:'',lastSync:0,last:null,deleted:{},
+  tg:{token:'',bot:'',chatId:0,offset:0,code:'',pending:[]}},LS.get('mycomic.prefs',{}));
 const savePrefs=()=>LS.set('mycomic.prefs',prefs);
 
 /* ───────── library storage: IndexedDB v2 (comics, pages, folders), in-memory fallback ───────── */
@@ -624,12 +690,14 @@ const DB=(()=>{
 let comics=[],folders=[];
 const byId=id=>comics.find(c=>c.id===id);
 const mk=o=>Object.assign({id:uid(),title:'Без названия',author:'',year:'',genre:[],country:'',age:'',translation:'',desc:'',tags:[],rating:0,fav:false,cover:'',chapters:[],source:'device',cloud:false,progress:null,added:Date.now(),folder:null,ffolder:null,srcUrl:'',license:''},o);
-const normComic=c=>{for(const[k,v]of Object.entries({folder:null,ffolder:null,srcUrl:'',license:'',tags:[],genre:[]}))if(c[k]==null)c[k]=v;return c};
+const normComic=c=>{for(const[k,v]of Object.entries({folder:null,ffolder:null,srcUrl:'',license:'',tags:[],genre:[]}))if(c[k]==null)c[k]=v;if(!c.mt)c.mt=c.added||1;return c};
 const pagesOf=c=>c.chapters.reduce((s,x)=>s+x.pages,0);
 const tagOf=t=>{const s=String(t??'').trim().toLowerCase().replace(/[^\p{L}\p{N}+]+/gu,'_').replace(/^_+|_+$/g,'');return s?'#'+s:''};
 const hashtags=c=>[...new Set([...c.genre,c.country,c.age,c.translation,c.year,...c.tags].map(tagOf).filter(Boolean))];
 const sorted=l=>[...l].sort((a,b)=>coll.compare(a.title,b.title));
-const persist=c=>DB.save(c);
+/* persist = the comic's data changed (it is re-sent to the other devices); persistQuiet = only the reading place or a service flag */
+const persist=c=>{c.mt=Date.now();Sync.kick();return DB.save(c)};
+const persistQuiet=c=>DB.save(c);
 const isCloud=c=>c.source==='drive'||c.cloud;
 /* folders: two independent trees, scope 'storage' (Хранилище) and 'fav' (Избранное) */
 const uidF=()=>'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -645,7 +713,7 @@ const validFolder=id=>{const f=folderById(id);return f&&f.scope==='storage'?id:n
 const textOn=hex=>{const h=String(hex).replace('#',''),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return(.299*r+.587*g+.114*b)>150?'#14161D':'#FFFFFF'};
 async function ensureFolder(name,o={}){
   let f=folders.find(x=>x.scope==='storage'&&!x.parent&&x.name===name);
-  if(!f){f={id:uidF(),name,color:okColor(o.color),emoji:o.emoji||'📁',parent:null,scope:'storage',created:Date.now()};folders.push(f);await DB.saveFolder(f)}
+  if(!f){f={id:o.id||uidF(),name,color:okColor(o.color),emoji:o.emoji||'📁',parent:null,scope:'storage',created:Date.now(),mt:Date.now()};folders.push(f);await DB.saveFolder(f);Sync.kick()}
   return f.id;
 }
 
@@ -914,8 +982,9 @@ function setBusy(text,pct){
   const t=$('#busyText'),b=$('#busyBar');
   if(t)t.textContent=text;if(b)b.style.width=Math.round(pct*100)+'%';
 }
-async function storeComic(title,chapters,getBlob,info={},extra={}){
-  const id=uid();let total=chapters.reduce((s,c)=>s+c.items.length,0),n=0,first=null;
+async function storeComic(title,chapters,getBlob,info={},extra0={}){
+  const extra=Object.assign({},extra0),quiet=!!extra.bg,noCover=!!extra.noCover;delete extra.bg;delete extra.noCover;
+  const id=extra.id||uid();extra.id=id;let total=chapters.reduce((s,c)=>s+c.items.length,0),n=0,first=null;
   const outCh=[];
   for(let ci=0;ci<chapters.length;ci++){
     const ch=chapters[ci];
@@ -923,7 +992,7 @@ async function storeComic(title,chapters,getBlob,info={},extra={}){
       const blob=await getBlob(ch.items[pi]);
       if(!first)first=blob;
       await DB.putPage(`${id}|${ci}|${pi}`,blob);
-      n++;if(n%4===0||n===total){setBusy(`${title} — ${n} из ${total} стр.`,n/total);await wait(0)}
+      n++;if(n%4===0||n===total){if(!quiet)setBusy(`${title} — ${n} из ${total} стр.`,n/total);await wait(0)}
     }
     outCh.push({title:ch.title,pages:ch.items.length});
   }
@@ -931,7 +1000,11 @@ async function storeComic(title,chapters,getBlob,info={},extra={}){
   const c=mk(Object.assign({id,title:info.title||title,chapters:outCh,cover:await makeCover(first),source:'device'},info,extra));
   if(extra.folder&&!folderById(extra.folder))c.folder=null;
   if(!c.title)c.title=title;
-  comics.push(c);await DB.save(c);return c;
+  c.mt=Date.now();
+  comics.push(c);await DB.save(c);
+  if(!noCover)queueAutoCover(c);
+  if(!quiet)Sync.kick();
+  return c;
 }
 const compact=o=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!=null&&v!==''&&v!==0&&!(Array.isArray(v)&&!v.length)));
 /* folders created from a path inside an archive: [Манга, Сборник] → nested storage folders under base */
@@ -939,7 +1012,7 @@ async function ensurePath(parts,base=null){
   let parent=validFolder(base);
   for(const name of parts.filter(Boolean)){
     let f=folders.find(x=>x.scope==='storage'&&(x.parent||null)===parent&&x.name===name);
-    if(!f){f={id:uidF(),name,color:FCOLORS[0],emoji:'📁',parent,scope:'storage',created:Date.now()};folders.push(f);await DB.saveFolder(f)}
+    if(!f){f={id:uidF(),name,color:FCOLORS[0],emoji:'📁',parent,scope:'storage',created:Date.now(),mt:Date.now()};folders.push(f);await DB.saveFolder(f);Sync.kick()}
     parent=f.id;
   }
   return parent;
@@ -956,7 +1029,8 @@ async function importZip(file,extra={},fallback={}){
     let n=0;
     for(const e of arcs){
       const parts=e.name.split('/'),fname=parts.pop(),fid=await ensurePath(parts,extra.folder);
-      n+=await importZip(new File([await e.async('arraybuffer')],fname),Object.assign({},extra,{folder:fid}),fallback);
+      const ex=Object.assign({},extra,{folder:fid});delete ex.id;
+      n+=await importZip(new File([await e.async('arraybuffer')],fname),ex,fallback);
     }
     return n;
   }
@@ -988,30 +1062,92 @@ async function importFiles(fileList){
   if(location.hash.slice(1)!=='storage')go('#storage');else renderTab(true);
 }
 
-/* ───────── Google Drive (needs an OAuth Client ID and a normal website origin) ───────── */
+/* ───────── Google Drive: sign-in that renews itself (needs an OAuth Client ID and a normal website origin) ───────── */
 const drive={token:null,exp:0,client:null,user:null,stack:[]};
 const GJS='https://accounts.google.com/gsi/client';
 const DAPI='https://www.googleapis.com/drive/v3/files';
+/* readonly: browse your own comics on the Drive; drive.file: the sync folder that this app creates itself (it cannot touch other files) */
+const GSCOPE='https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file openid email profile';
+const GKEY='mycomic.gtok';
 function loadGis(){
   return new Promise((res,rej)=>{
     if(window.google?.accounts?.oauth2)return res();
-    const s=document.createElement('script');s.src=GJS;s.async=true;
+    const old=document.querySelector('script[data-gis]');if(old){old.addEventListener('load',()=>res());old.addEventListener('error',()=>rej(new Error('blocked')));return}
+    const s=document.createElement('script');s.src=GJS;s.async=true;s.dataset.gis='1';
     const t=setTimeout(()=>rej(new Error('timeout')),8000);
     s.onload=()=>{clearTimeout(t);res()};s.onerror=()=>{clearTimeout(t);rej(new Error('blocked'))};
     document.head.appendChild(s);
   });
 }
+/* the optional «bridge» is a small Cloudflare Worker (folder worker/): it fetches pages and files for the browser and keeps the Google refresh key */
+const proxyBase=()=>String(prefs.proxy||'').trim().replace(/\/+$/,'');
+const proxyOn=()=>/^https?:\/\/[^/\s]+/i.test(proxyBase());
+const viaProxy=url=>`${proxyBase()}/get?url=${encodeURIComponent(url)}`;
+const proxyHeaders=()=>prefs.proxyKey?{'x-key':prefs.proxyKey}:{};
+const driveReady=()=>!!(prefs.clientId&&prefs.driveName);
+function setToken(tok,sec){
+  drive.token=tok;drive.exp=Date.now()+Math.max(60,(+sec||3600)-90)*1000;
+  try{localStorage.setItem(GKEY,JSON.stringify({t:drive.token,e:drive.exp}))}catch{}
+}
+function dropToken(){drive.token=null;drive.exp=0;try{localStorage.removeItem(GKEY)}catch{}}
+function loadToken(){try{const o=JSON.parse(localStorage.getItem(GKEY)||'null');if(o&&o.t&&o.e>Date.now()+60000){drive.token=o.t;drive.exp=o.e}}catch{}}
+const tokenOk=()=>!!drive.token&&Date.now()<drive.exp;
+
+/* the Google client is created once and answers whoever asked last, so a failed silent attempt never blocks the next one */
+let tokWait=null;
 function askToken(prompt){
   return new Promise((res,rej)=>{
+    const w={t:setTimeout(()=>{if(tokWait===w)tokWait=null;rej(new Error('timeout'))},20000)};
+    w.ok=v=>{clearTimeout(w.t);res(v)};w.fail=e=>{clearTimeout(w.t);rej(e)};
+    tokWait=w;
     try{
       if(!drive.client)drive.client=google.accounts.oauth2.initTokenClient({
-        client_id:prefs.clientId,scope:'https://www.googleapis.com/auth/drive.readonly openid email profile',
-        callback:r=>{if(r.error)rej(new Error(r.error));else{drive.token=r.access_token;drive.exp=Date.now()+(r.expires_in-60)*1000;res(r.access_token)}},
-        error_callback:e=>rej(new Error(e?.type||'cancelled'))
+        client_id:prefs.clientId,scope:GSCOPE,
+        callback:r=>{const q=tokWait;tokWait=null;if(r.error)q&&q.fail(new Error(r.error));else{setToken(r.access_token,r.expires_in);q&&q.ok(r.access_token)}},
+        error_callback:e=>{const q=tokWait;tokWait=null;q&&q.fail(new Error((e&&e.type)||'cancelled'))}
       });
-      drive.client.requestAccessToken({prompt});
-    }catch(e){rej(e)}
+      const o={prompt};if(prefs.driveEmail){o.login_hint=prefs.driveEmail;o.hint=prefs.driveEmail}
+      drive.client.requestAccessToken(o);
+    }catch(e){if(tokWait===w)tokWait=null;clearTimeout(w.t);rej(e)}
   });
+}
+async function bridgeJson(path,body){
+  const r=await fetch(proxyBase()+path,{method:'POST',headers:Object.assign({'content-type':'application/json'},proxyHeaders()),body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.error){const e=new Error(j.error_description||j.error||('мост ответил '+r.status));e.code=j.error||'';throw e}
+  return j;
+}
+async function refreshViaBridge(){
+  const j=await bridgeJson('/oauth/refresh',{refresh_token:prefs.gRefresh});
+  setToken(j.access_token,j.expires_in);return j.access_token;
+}
+/* one in-flight request at a time. Order: stored token → refresh key (bridge) → silent Google sign-in (prompt none) */
+let tokP=null;
+function ensureToken(interactive){
+  if(tokenOk())return Promise.resolve(drive.token);
+  if(tokP)return tokP;
+  tokP=(async()=>{
+    try{
+      if(proxyOn()&&prefs.gRefresh){
+        try{return await refreshViaBridge()}catch(e){if(e.code==='invalid_grant'){prefs.gRefresh='';savePrefs()}}
+      }
+      if(!prefs.clientId)throw new Error('Не указан Client ID.');
+      await loadGis();
+      return await askToken(interactive?'':'none');
+    }finally{tokP=null}
+  })();
+  return tokP;
+}
+/* Browsers only let a pop-up open after a tap. If the silent sign-in could not run by itself, it is retried on the first tap anywhere on the page. */
+let gestureArmed=false;
+function armGestureAuth(){
+  if(gestureArmed||!driveReady())return;gestureArmed=true;
+  const h=()=>{
+    document.removeEventListener('click',h,true);gestureArmed=false;
+    if(tokenOk())return;
+    ensureToken(false).then(()=>Sync.kick(200)).catch(()=>Sync.need());
+  };
+  document.addEventListener('click',h,true);
 }
 async function driveConnect(){
   const id=($('#clientId')?.value||prefs.clientId).trim();
@@ -1020,25 +1156,466 @@ async function driveConnect(){
   try{
     await loadGis();await askToken('consent');
     const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+drive.token}})).json();
-    drive.user=u;prefs.driveName=u.email||u.name||'Аккаунт Google';savePrefs();
-    toast('Google Диск подключён');
+    drive.user=u;prefs.driveName=u.email||u.name||'Аккаунт Google';prefs.driveEmail=u.email||'';savePrefs();
+    toast('Google Диск подключён. Вход теперь продлевается сам');Sync.kick(400);
   }catch(e){
-    drive.token=null;
+    dropToken();
     toast(e.message==='blocked'||e.message==='timeout'?'Вход Google не открылся: страница Google заблокирована в этой среде. Откройте My_topsecret на своём сайте.':'Не удалось войти: '+e.message,5200);
   }
   if(S.tab==='prefs')renderTab(true);
+  Sync.paint();
+}
+/* permanent sign-in through the bridge: the Worker exchanges the one-time code and stores the client secret, the browser keeps only the refresh key */
+async function bridgeConnect(){
+  if(!proxyOn()){toast('Сначала укажите адрес моста.',3000);return}
+  const id=($('#clientId')?.value||prefs.clientId).trim();
+  if(!id){toast('Сначала вставьте Client ID из Google Cloud Console.',3600);return}
+  prefs.clientId=id;savePrefs();
+  try{
+    await loadGis();
+    const code=await new Promise((res,rej)=>{
+      const cc=google.accounts.oauth2.initCodeClient({client_id:id,scope:GSCOPE,ux_mode:'popup',
+        callback:r=>r.error?rej(new Error(r.error)):res(r.code),error_callback:e=>rej(new Error(e?.type||'cancelled'))});
+      cc.requestCode();
+    });
+    const j=await bridgeJson('/oauth/code',{code});
+    if(!j.refresh_token)throw new Error('Google не выдал постоянный ключ. Откройте myaccount.google.com/permissions, уберите доступ для этого приложения и подключитесь снова');
+    prefs.gRefresh=j.refresh_token;setToken(j.access_token,j.expires_in);
+    const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+drive.token}})).json();
+    prefs.driveName=u.email||u.name||'Аккаунт Google';prefs.driveEmail=u.email||'';savePrefs();
+    toast('Постоянный вход включён: подтверждать больше не придётся',4200);Sync.kick(400);
+  }catch(e){toast('Не получилось: '+(e.message||'ошибка'),6000)}
+  if(S.tab==='prefs')renderTab(true);
+  Sync.paint();
+}
+async function bridgeTest(){
+  if(!proxyOn()){toast('Укажите адрес моста',2400);return}
+  try{
+    const r=await fetch(proxyBase()+'/',{headers:proxyHeaders()});
+    const j=await r.json().catch(()=>null);
+    if(r.status===403)toast('Мост ответил «доступ закрыт»: проверьте ключ',4200);
+    else if(j&&j.ok)toast(`Мост работает${j.oauth?', вход Google настроен':', вход Google не настроен'}`,3600);
+    else toast('Адрес отвечает, но это не мост My_topsecret',4200);
+  }catch{toast('Мост недоступен: проверьте адрес и разрешённый сайт (ALLOW_ORIGIN)',5200)}
 }
 function driveDisconnect(){
   try{if(drive.token&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(drive.token,()=>{})}catch{}
-  drive.token=null;drive.user=null;drive.client=null;prefs.driveName='';savePrefs();
-  if(S.tab==='prefs')renderTab(true);toast('Аккаунт отключён');
+  dropToken();drive.user=null;drive.client=null;
+  Object.assign(prefs,{driveName:'',driveEmail:'',gRefresh:'',syncFolderId:'',lastSync:0});savePrefs();
+  if(S.tab==='prefs')renderTab(true);Sync.paint();toast('Аккаунт отключён');
 }
 async function driveFetch(url,opts={}){
-  if(!drive.token||Date.now()>drive.exp){try{await askToken('')}catch{throw new Error('Войдите в Google заново в настройках.')}}
-  const r=await fetch(url,Object.assign({},opts,{headers:Object.assign({},opts.headers,{Authorization:'Bearer '+drive.token})}));
-  if(!r.ok)throw new Error('Google Диск ответил '+r.status);
+  const call=async()=>{
+    const tok=await ensureToken(false).catch(()=>{const e=new Error('Войдите в Google заново.');e.status=401;throw e});
+    return fetch(url,Object.assign({},opts,{headers:Object.assign({},opts.headers,{Authorization:'Bearer '+tok})}));
+  };
+  let r=await call();
+  if(r.status===401){dropToken();r=await call()}
+  if(!r.ok){
+    const e=new Error(r.status===403?'Google Диск не пускает: нужно заново разрешить доступ (кнопка «Войти»)':'Google Диск ответил '+r.status);e.status=r.status;throw e;
+  }
   return r;
 }
+
+/* ───────── sync between devices through Google Drive ─────────
+   A folder «My_topsecret sync» (created by this app, drive.file scope) holds:
+     <id>.json     data of one comic (title, cover, rating, folder…)        <id>.cbz   its pages, as a CBZ with ComicInfo.xml
+     _state.json   folders, deleted items, reading settings                 _progress.json   reading place of every comic + the last one
+   Newer wins: comics and folders compare their change time (mt), the reading place compares its own time. Deleted items are remembered as marks. */
+const SYNC_FIELDS=['title','author','year','genre','country','age','translation','desc','tags','rating','fav','cover','coverSrc','coverTried','chapters','source','cloud','added','folder','ffolder','srcUrl','license','driveIds','mt'];
+const metaOf=c=>{const o={id:c.id};for(const k of SYNC_FIELDS)if(c[k]!==undefined)o[k]=c[k];return o};
+const MAX_SYNC_BYTES=700*1048576;
+const FOLDER_FIELDS=['id','name','color','emoji','parent','scope','created','mt'];
+const tomb=(kind,id)=>{prefs.deleted[kind+':'+id]=Date.now();savePrefs();Sync.kick()};
+const Sync=(()=>{
+  const FOLDER='My_topsecret sync',UPL='https://www.googleapis.com/upload/drive/v3/files',FILEF='id,name,size,modifiedTime,appProperties';
+  const ST={state:'off',msg:'',fails:[]};
+  let timer=null,progTimer=null,running=false,again=false,fid=null,progFile=null,progDirty=false;
+  const on=()=>!!(prefs.sync&&driveReady());
+  const when=t=>t?new Date(t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):'';
+  function statusText(){
+    if(!driveReady())return'Не подключено: войдите в Google в Настройках.';
+    if(!prefs.sync)return'Синхронизация выключена.';
+    if(ST.state==='busy')return ST.msg||'Синхронизирую…';
+    if(ST.state==='need')return'Нужно подтвердить вход в Google: нажмите «Войти».';
+    if(ST.state==='err')return'Ошибка: '+ST.msg;
+    const n=comics.filter(c=>c.source!=='demo').length;
+    return prefs.lastSync?`Синхронизировано в ${when(prefs.lastSync)}. Комиксов: ${n}.`:'Ещё не синхронизировалось.';
+  }
+  function paint(){
+    const b=$('#syncBtn');
+    if(b){b.hidden=!driveReady();b.dataset.s=on()?ST.state:'off';b.title=statusText()}
+    $$('.syncst').forEach(e=>{e.textContent=statusText();e.classList.toggle('err',on()&&(ST.state==='err'||ST.state==='need'))});
+    const si=$('#sgin');if(si)si.hidden=!(on()&&ST.state==='need');
+    const g=$('#sec-google');
+    if(g&&g.dataset.sig!==googleSig()&&!g.contains(document.activeElement)){g.dataset.sig=googleSig();g.innerHTML=googleHTML()}
+  }
+  function setSt(state,msg){ST.state=state;ST.msg=msg||'';paint()}
+
+  /* ----- Drive calls ----- */
+  const api=(path,o)=>driveFetch(DAPI+path,o);
+  const getJson=async id=>(await api(`/${id}?alt=media`)).json();
+  const getBlob=async id=>(await api(`/${id}?alt=media`)).blob();
+  const trash=id=>api(`/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'});
+  function multipart(meta,body,type){
+    const b='mtsync'+Math.random().toString(36).slice(2);
+    return{type:`multipart/related; boundary=${b}`,body:new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${type}\r\n\r\n`,body,`\r\n--${b}--`])};
+  }
+  async function putJson(name,obj,props,id,keepalive){
+    const meta={name,mimeType:'application/json',appProperties:props||{}};if(!id)meta.parents=[fid];
+    const m=multipart(meta,new Blob([JSON.stringify(obj)],{type:'application/json'}),'application/json');
+    const r=await driveFetch(`${UPL}${id?'/'+id:''}?uploadType=multipart&fields=${FILEF}`,{method:id?'PATCH':'POST',headers:{'Content-Type':m.type},body:m.body,keepalive:!!keepalive});
+    return r.json();
+  }
+  async function putBlob(name,blob,props,id){
+    const meta={name,mimeType:'application/zip',appProperties:props||{}};if(!id)meta.parents=[fid];
+    const r0=await driveFetch(`${UPL}${id?'/'+id:''}?uploadType=resumable&fields=${FILEF}`,{method:id?'PATCH':'POST',
+      headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'application/zip','X-Upload-Content-Length':String(blob.size)},body:JSON.stringify(meta)});
+    const loc=r0.headers.get('Location');if(!loc)throw new Error('Диск не выдал адрес для загрузки');
+    const r1=await fetch(loc,{method:'PUT',headers:{'Content-Type':'application/zip'},body:blob});   /* the session address is already authorised */
+    if(!r1.ok)throw new Error('файл не загрузился ('+r1.status+')');
+    return r1.json();
+  }
+  async function listFolder(){
+    const out=[];let tok='';
+    do{
+      const q=encodeURIComponent(`'${fid}' in parents and trashed=false`);
+      const j=await(await api(`?q=${q}&fields=nextPageToken,files(${FILEF})&pageSize=1000${tok?'&pageToken='+tok:''}`)).json();
+      out.push(...(j.files||[]));tok=j.nextPageToken||'';
+    }while(tok);
+    return out;
+  }
+  async function findFile(name){
+    const q=encodeURIComponent(`name='${name}' and '${fid}' in parents and trashed=false`);
+    const j=await(await api(`?q=${q}&fields=files(${FILEF})&pageSize=1`)).json();
+    return(j.files||[])[0]||null;
+  }
+  async function ensureFolder(){
+    if(fid)return fid;
+    if(prefs.syncFolderId){try{const j=await(await api(`/${prefs.syncFolderId}?fields=id,trashed`)).json();if(j&&j.id&&!j.trashed){fid=j.id;return fid}}catch(e){if(e.status===401||e.status===403)throw e}}
+    const q=encodeURIComponent(`name='${FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+    const find=async()=>(await(await api(`?q=${q}&fields=files(id,createdTime)&orderBy=createdTime&pageSize=10`)).json()).files||[];
+    let l=await find();
+    if(!l.length){
+      await api('?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLDER,mimeType:'application/vnd.google-apps.folder'})});
+      l=await find();                                       /* two devices may create it at once: the oldest one is used by both */
+    }
+    fid=l[0].id;prefs.syncFolderId=fid;savePrefs();return fid;
+  }
+
+  /* ----- folders, deleted items, reading settings ----- */
+  function adoptFolderId(f,newId){
+    const old=f.id;
+    for(const x of folders)if(x.parent===old)x.parent=newId;
+    for(const c of comics){let ch=false;if(c.folder===old){c.folder=newId;ch=true}if(c.ffolder===old){c.ffolder=newId;ch=true}if(ch)DB.save(c)}
+    for(const k of['storage','fav'])if(S.cur[k]===old)S.cur[k]=newId;
+    DB.delFolder(old);f.id=newId;DB.saveFolder(f);
+  }
+  async function syncState(by){
+    let changed=false;
+    const sf=by.get('_state.json');
+    let rs=null;if(sf){try{rs=await getJson(sf.id)}catch(e){if(e.status)throw e}}
+    rs=rs||{folders:[],deleted:{},set:null,setT:0};
+    const del=Object.assign({},rs.deleted||{});
+    for(const[k,v]of Object.entries(prefs.deleted||{}))del[k]=Math.max(del[k]||0,v);
+    const cut=Date.now()-365*864e5;for(const k of Object.keys(del))if(del[k]<cut)delete del[k];
+    prefs.deleted=del;
+    /* apply deletions made elsewhere, and clear the Drive files of anything deleted here */
+    for(const k of Object.keys(del)){
+      const kind=k[0],id=k.slice(2);
+      if(kind==='c'){
+        const c=byId(id);if(c){await DB.del(id);dropUrls(id);comics=comics.filter(x=>x.id!==id);changed=true}
+        for(const nm of[id+'.json',id+'.cbz']){const f=by.get(nm);if(f){try{await trash(f.id);by.delete(nm)}catch{}}}
+      }else if(kind==='f'&&folderById(id)){
+        folders=folders.filter(x=>x.id!==id);await DB.delFolder(id);changed=true;
+      }
+    }
+    /* folders: parents first, so a folder created on two devices is recognised by its place and name */
+    const depth=(f,seen=new Set())=>{let d=0;while(f&&f.parent&&!seen.has(f.id)){seen.add(f.id);f=(rs.folders||[]).find(x=>x.id===f.parent);d++}return d};
+    for(const r of[...(rs.folders||[])].sort((a,b)=>depth(a)-depth(b))){
+      if(del['f:'+r.id])continue;
+      let l=folderById(r.id);
+      if(!l){
+        const twin=folders.find(x=>x.scope===r.scope&&(x.parent||null)===(r.parent||null)&&x.name===r.name&&!(rs.folders||[]).some(y=>y.id===x.id));
+        if(twin){adoptFolderId(twin,r.id);l=twin;changed=true}
+        else{const nf=Object.assign({color:FCOLORS[0],emoji:'📁',parent:null,scope:'storage'},r);folders.push(nf);await DB.saveFolder(nf);changed=true;continue}
+      }
+      if((r.mt||0)>(l.mt||0)){Object.assign(l,r);await DB.saveFolder(l);changed=true}
+    }
+    /* reading settings */
+    if((rs.setT||0)>(prefs.setT||0)&&rs.set){
+      if(typeof rs.set.rtl==='boolean')prefs.rtl=rs.set.rtl;
+      if(typeof rs.set.fitW==='boolean')prefs.fitW=rs.set.fitW;
+      prefs.setT=rs.setT;changed=true;
+    }
+    savePrefs();
+    const mine={folders:folders.map(f=>{const o={};for(const k of FOLDER_FIELDS)o[k]=f[k]===undefined?null:f[k];return o}).sort((a,b)=>a.id<b.id?-1:1),deleted:del,set:{rtl:!!prefs.rtl,fitW:!!prefs.fitW},setT:prefs.setT||0};
+    const canon=o=>JSON.stringify({f:(o.folders||[]).map(f=>[f.id,f.name,f.color,f.emoji,f.parent||null,f.scope,f.mt||0]).sort(),d:Object.keys(o.deleted||{}).sort(),s:o.set,t:o.setT||0});
+    if(!sf||canon(mine)!==canon(rs)){const r=await putJson('_state.json',mine,{},sf?.id);by.set('_state.json',r)}
+    return changed;
+  }
+
+  /* ----- comics ----- */
+  function applyMeta(c,m){
+    for(const k of SYNC_FIELDS){
+      if(m[k]===undefined)continue;
+      if(k==='chapters'){if(Array.isArray(m.chapters)&&m.chapters.length===c.chapters.length&&m.chapters.every((x,i)=>x.pages===c.chapters[i].pages))c.chapters=m.chapters;continue}
+      if(k==='cover'&&/^https?:/i.test(m.cover||'')&&c.cover&&!/^https?:/i.test(c.cover))c.cover0=c.cover;       /* keep the own first-page cover as a fallback */
+      c[k]=m[k];
+    }
+    if(c.folder&&!folderById(c.folder))c.folder=null;
+    if(c.ffolder&&!folderById(c.ffolder))c.ffolder=null;
+    normComic(c);
+  }
+  async function pullComics(by){
+    let changed=false;const del=prefs.deleted||{};
+    const list=[...by.values()].filter(f=>/\.json$/.test(f.name)&&f.name[0]!=='_');
+    let i=0;
+    for(const f of list){
+      const id=f.name.slice(0,-5);if(del['c:'+id])continue;
+      const rmt=+(f.appProperties&&f.appProperties.mt)||Date.parse(f.modifiedTime)||0;
+      const l=byId(id);
+      if(l&&(l.mt||0)>=rmt)continue;
+      i++;
+      try{
+        setSt('busy',`Загружаю с Диска: ${i} из ${list.length}`);
+        const meta=await getJson(f.id);if(!meta)continue;
+        if(!l){
+          if(meta.source==='drive'){const c=normComic(Object.assign(mk({}),meta,{id}));comics.push(c);await DB.save(c)}
+          else{
+            const cb=by.get(id+'.cbz');if(!cb)continue;                       /* the pages have not arrived on the Drive yet */
+            setSt('busy',`Скачиваю «${meta.title||id}»…`);
+            const blob=await getBlob(cb.id);
+            await importZip(new File([blob],id+'.cbz'),{id,noCover:true,bg:true});
+            const c=byId(id);if(!c)continue;
+            applyMeta(c,meta);await DB.save(c);
+          }
+          toast(`С другого устройства: «${meta.title||'комикс'}»`,2600);
+        }else{applyMeta(l,meta);await DB.save(l)}
+        changed=true;
+      }catch(e){if(e.status===401||e.status===403)throw e;ST.fails.push(`${f.name}: ${e.message||e}`);console.warn(e)}
+    }
+    return changed;
+  }
+  async function pushComics(by){
+    for(const c of comics.filter(x=>x.source!=='demo')){
+      if(prefs.deleted['c:'+c.id])continue;
+      const jf=by.get(c.id+'.json'),rmt=jf?(+(jf.appProperties&&jf.appProperties.mt)||Date.parse(jf.modifiedTime)||0):-1;
+      const needCbz=c.source!=='drive'&&!by.has(c.id+'.cbz');
+      if(!needCbz&&jf&&(c.mt||0)<=rmt)continue;
+      try{
+        if(needCbz){
+          setSt('busy',`Отправляю «${c.title}»…`);
+          const blob=await buildCbz(c,p=>setSt('busy',`Отправляю «${c.title}» — ${Math.round(p*100)}%`));
+          if(blob.size>MAX_SYNC_BYTES)throw new Error('слишком большой для синхронизации (больше 700 МБ)');
+          by.set(c.id+'.cbz',await putBlob(c.id+'.cbz',blob,{cid:c.id}));
+        }
+        if(!c.mt)c.mt=c.added||Date.now();
+        const r=await putJson(c.id+'.json',metaOf(c),{mt:String(c.mt)},jf&&jf.id);
+        by.set(c.id+'.json',r);
+      }catch(e){if(e.status===401||e.status===403)throw e;ST.fails.push(`«${c.title}»: ${e.message||e}`);console.warn(e)}
+    }
+  }
+
+  /* ----- reading place ----- */
+  async function syncProgress(by){
+    const pf=by.get('_progress.json');
+    let rp={p:{},last:null};
+    if(pf){progFile=pf.id;try{rp=(await getJson(pf.id))||rp}catch(e){if(e.status)throw e}}
+    const merged={p:{},last:null};let local=false,dirty=false;
+    const ids=new Set([...Object.keys(rp.p||{}),...comics.map(c=>c.id)]);
+    for(const id of ids){
+      if(prefs.deleted['c:'+id])continue;
+      const r=rp.p&&rp.p[id],c=byId(id),l=c&&c.progress&&c.progress.t?[c.progress.c,c.progress.p,c.progress.t]:null;
+      if(r&&(!l||r[2]>l[2])){
+        merged.p[id]=r;
+        if(c&&!(R.c&&R.c.id===id)){c.progress={c:r[0],p:r[1],t:r[2]};await DB.save(c);local=true}
+      }else if(l){merged.p[id]=l;if(!r||l[2]>r[2])dirty=true}
+    }
+    const a=rp.last,b=prefs.last;
+    merged.last=a&&(!b||a.t>b.t)?a:b||null;
+    if(merged.last&&(!b||merged.last.t>b.t)){prefs.last=merged.last;savePrefs();local=true}
+    if(merged.last&&(!a||merged.last.t>a.t))dirty=true;
+    if(dirty||!pf){const r=await putJson('_progress.json',merged,{},pf&&pf.id);progFile=r.id;by.set('_progress.json',r)}
+    progDirty=false;
+    return local;
+  }
+  async function pushProgress(){
+    if(!on()||!progDirty||running||!tokenOk())return;
+    try{
+      await ensureFolder();
+      const f=progFile?{id:progFile,name:'_progress.json'}:await findFile('_progress.json');
+      const by=new Map();if(f)by.set('_progress.json',f);
+      if(await syncProgress(by))refreshUI();
+    }catch{/* the next full sync repeats it */}
+  }
+
+  /* ----- the whole run ----- */
+  async function run(){
+    if(!on()||(navigator.onLine===false))return;
+    if(running){again=true;return}
+    running=true;again=false;ST.fails=[];
+    let changed=false;
+    try{
+      setSt('busy','Подключаюсь к Google Диску…');
+      try{await ensureToken(false)}catch{setSt('need');armGestureAuth();return}
+      await ensureFolder();
+      setSt('busy','Читаю список файлов…');
+      const by=new Map((await listFolder()).map(f=>[f.name,f]));
+      changed=await syncState(by)||changed;
+      changed=await pullComics(by)||changed;
+      await pushComics(by);
+      changed=await syncProgress(by)||changed;
+      prefs.lastSync=Date.now();savePrefs();
+      setSt(ST.fails.length?'err':'ok',ST.fails.length?`не удалось: ${ST.fails.slice(0,2).join('; ')}`:'');
+    }catch(e){
+      console.warn(e);
+      if(e.status===401||e.status===403){dropToken();setSt('need');armGestureAuth()}
+      else setSt('err',e.message||'сбой связи');
+    }finally{
+      running=false;
+      if(changed)refreshUI();
+      if(again){again=false;kick(1500)}
+    }
+  }
+  function kick(ms=2500){if(!on())return;clearTimeout(timer);timer=setTimeout(run,ms)}
+  function progress(flushNow){
+    if(!on())return;progDirty=true;
+    if(running){again=true;return}
+    clearTimeout(progTimer);progTimer=setTimeout(pushProgress,flushNow?300:20000);
+  }
+  return{kick,now:()=>{clearTimeout(timer);return run()},progress,flush:()=>{if(progDirty){clearTimeout(progTimer);pushProgress()}},
+    need:()=>setSt('need'),paint,statusText,on,get busy(){return running},get kind(){return ST.state}};
+})();
+/* new data arrived from another device: redraw whatever is on the screen */
+function refreshUI(){
+  if(!$('#detail').hidden)refreshDetail();
+  else if(rd.hidden&&['home','storage','categories'].includes(S.tab)&&$('#sheet').hidden)renderTab(true);
+  renderCont();
+}
+
+/* ───────── covers from the internet: found by the comic's title when it is loaded for the first time ─────────
+   Sources (all answer browsers directly): AniList, Kitsu, Open Library, Wikipedia. Every candidate is scored against the title,
+   a weak match is never used. The picture is stored in the library (so it also works offline); if a server forbids reading it
+   (CORS), the address is kept and the own first-page cover stays as a fallback. A cover set by hand is never replaced. */
+function coverQuery(t){
+  return String(t||'').replace(/\.[a-z0-9]{2,4}$/i,'')
+    .replace(/[\[\(\{][^\]\)\}]*[\]\)\}]/g,' ')
+    .replace(/[_.]+/g,' ')
+    .replace(/(?:^|\s)(?:vol(?:ume)?|v|ch(?:apter)?|ep(?:isode)?|том|глава|гл|выпуск|серия|#)\s*\.?\s*\d+[\w.-]*/gi,' ')
+    .replace(/\b(?:digital|scanlation|webrip|hq)\b/gi,' ')
+    .replace(/\s+/g,' ').trim();
+}
+const wordsOf=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').split(' ').filter(Boolean);
+/* 0…1: how well one of the candidate titles matches the wanted one */
+function titleScore(q,cands){
+  const a=wordsOf(q);if(!a.length)return 0;
+  const sa=new Set(a);let best=0;
+  for(const t of cands){
+    const b=wordsOf(String(t||'').replace(/\((?:manga|manhwa|manhua|comic|comics|graphic novel|webtoon|series)\)/gi,' '));if(!b.length)continue;
+    const sb=new Set(b);let i=0;for(const w of sa)if(sb.has(w))i++;
+    let sc=i/(sa.size+sb.size-i);
+    if(i===sa.size&&sb.size<=sa.size+3)sc=Math.max(sc,.8);         /* every word of the title is there, the candidate adds only a little */
+    if(a.join(' ')===b.join(' '))sc=1;
+    best=Math.max(best,sc);
+  }
+  return best;
+}
+const jget=async(url,opts,ms=7000)=>{
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,Object.assign({signal:ac.signal},opts));if(!r.ok)throw new Error('http '+r.status);return await r.json()}
+  finally{clearTimeout(t)}
+};
+const COVER_SOURCES=[
+  ['AniList',async q=>{
+    const j=await jget('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({query:'query($s:String){Page(perPage:6){media(search:$s,type:MANGA){title{romaji english native} synonyms coverImage{extraLarge large}}}}',variables:{s:q}})});
+    return((j.data&&j.data.Page&&j.data.Page.media)||[]).map(m=>({url:m.coverImage&&(m.coverImage.extraLarge||m.coverImage.large),titles:[m.title&&m.title.romaji,m.title&&m.title.english,m.title&&m.title.native,...(m.synonyms||[])].filter(Boolean)}));
+  }],
+  ['Kitsu',async q=>{
+    const j=await jget(`https://kitsu.io/api/edge/manga?filter%5Btext%5D=${encodeURIComponent(q)}&page%5Blimit%5D=6`,{headers:{Accept:'application/vnd.api+json'}});
+    return(j.data||[]).map(d=>{const a=d.attributes||{};return{url:a.posterImage&&(a.posterImage.large||a.posterImage.medium||a.posterImage.original),titles:[a.canonicalTitle,...Object.values(a.titles||{}),...(a.abbreviatedTitles||[])].filter(Boolean)}});
+  }],
+  ['Open Library',async q=>{
+    const j=await jget(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=title,cover_i`);
+    return(j.docs||[]).filter(d=>d.cover_i).map(d=>({url:`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`,titles:[d.title]}));
+  }],
+  ['Wikipedia',async q=>{
+    const j=await jget(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q+' comic OR manga OR manhwa OR webtoon')}&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=500`);
+    return Object.values((j.query&&j.query.pages)||{}).filter(p=>p.thumbnail&&p.thumbnail.source).map(p=>({url:p.thumbnail.source,titles:[p.title]}));
+  }]
+];
+/* all sources at once; result: candidates with a score, best first */
+async function findCovers(title){
+  const q=coverQuery(title)||String(title||'').trim();
+  if(!q)return[];
+  const res=await Promise.allSettled(COVER_SOURCES.map(([name,fn],ix)=>fn(q).then(l=>l.filter(x=>x.url&&/^https:/i.test(x.url)).map(x=>({url:x.url,src:name,ix,title:x.titles[0]||'',score:titleScore(q,x.titles)})))));
+  if(res.every(r=>r.status==='rejected'))throw new Error('нет связи с сервисами обложек');   /* offline: not «nothing found», so the search is repeated later */
+  const out=[];for(const r of res)if(r.status==='fulfilled')out.push(...r.value);
+  const seen=new Set();
+  return out.filter(x=>!seen.has(x.url)&&seen.add(x.url)).sort((a,b)=>b.score-a.score||a.ix-b.ix);
+}
+/* the picture itself as a small stored thumbnail; null when the server does not let the page read it */
+async function coverFromUrl(url){
+  try{
+    const r=await fetch(url,{mode:'cors'});if(!r.ok)throw 0;
+    const b=await r.blob();if(!/^image\//.test(b.type)||b.size>8e6)throw 0;
+    return await makeCover(b,300,450,.84);
+  }catch{return null}
+}
+async function applyCover(c,url,how){
+  let val=await coverFromUrl(url),remote=false;
+  if(!val){val=url;remote=true}
+  if(c.cover&&!/^https?:/i.test(c.cover))c.cover0=c.cover;
+  c.cover=val;c.coverSrc=how;c.coverTried=true;
+  await persist(c);
+  return remote;
+}
+const MIN_AUTO_SCORE=.6;
+const CoverQ={ids:[],busy:false};
+function queueAutoCover(c){
+  if(!prefs.autoCover||!c||c.source==='demo'||c.coverSrc||c.coverTried)return;
+  if(!c.coverWait){c.coverWait=true;DB.save(c)}                   /* remembered, so a search that failed offline is repeated at the next start */
+  if(!CoverQ.ids.includes(c.id))CoverQ.ids.push(c.id);
+  if(!CoverQ.busy)runCoverQ();
+}
+async function runCoverQ(){
+  CoverQ.busy=true;
+  while(CoverQ.ids.length){
+    const c=byId(CoverQ.ids.shift());
+    if(!c||c.coverSrc||c.coverTried||!prefs.autoCover)continue;
+    try{
+      const l=await findCovers(c.title),best=l[0];
+      c.coverWait=false;
+      if(best&&best.score>=MIN_AUTO_SCORE){await applyCover(c,best.url,'auto');refreshUI()}
+      else{c.coverTried=true;await persistQuiet(c)}
+    }catch(e){c.coverWait=true;console.warn('cover',e)}
+    await wait(900);
+  }
+  CoverQ.busy=false;
+}
+/* only comics whose search could not finish (offline) are retried; the existing library is never touched */
+function scanCovers(){for(const c of comics)if(c.coverWait)queueAutoCover(c)}
+
+/* manual choice: «Найти обложку в интернете» in the comic data sheet */
+async function coverPicker(c){
+  openSheet(`<div class="sh-h"><h3>Обложка из интернета</h3><button class="ib" data-act="sclose" aria-label="Закрыть">${ic('close')}</button></div><p class="mut">Ищу «${esc(coverQuery(c.title)||c.title)}»…</p>`);
+  S.cvList=[];S.cvFor=c.id;
+  let l=[];try{l=await findCovers(c.title)}catch{}
+  if($('#sheet').hidden||S.cvFor!==c.id)return;
+  S.cvList=l.slice(0,12);
+  openSheet(`<div class="sh-h"><h3>Обложка из интернета</h3><button class="ib" data-act="sclose" aria-label="Закрыть">${ic('close')}</button></div>
+    ${S.cvList.length?`<p class="mut">Нажмите на подходящую обложку.</p><div class="cvgrid">${S.cvList.map((x,i)=>`<button class="cvpick" data-act="cvpick" data-n="${i}" aria-label="${esc(x.title||'Обложка')} (${esc(x.src)})"><img src="${esc(x.url)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(x.title||'без названия')}</span><small>${esc(x.src)} · ${Math.round(x.score*100)}%</small></button>`).join('')}</div>`
+      :`<p class="mut">Ничего не нашлось. Проверьте связь или замените обложку своей картинкой через «Изменить данные».</p>`}`);
+}
+async function coverPick(n){
+  const c=byId(S.cvFor),x=S.cvList&&S.cvList[n];if(!c||!x)return;
+  busy('Ставлю обложку…',x.title||x.src);
+  const remote=await applyCover(c,x.url,'user');
+  closeSheet();refreshDetail();refreshUI();
+  toast(remote?'Обложка поставлена (по ссылке: сайт не разрешил сохранить картинку, поэтому она работает при наличии интернета)':'Обложка заменена',remote?5200:2200);
+}
+
 async function driveList(parent){
   const q=encodeURIComponent(`'${parent}' in parents and trashed=false and (mimeType='application/vnd.google-apps.folder' or mimeType contains 'image/' or name contains '.cbz' or name contains '.zip')`);
   const out=[];let tok='';
@@ -1050,7 +1627,7 @@ async function driveList(parent){
 }
 const isFolder=f=>f.mimeType==='application/vnd.google-apps.folder';
 async function driveOpen(){
-  if(!drive.token){closeSheet();toast('Сначала подключите аккаунт Google в настройках.',3200);go('#prefs');return}
+  if(!driveReady()){closeSheet();toast('Сначала подключите аккаунт Google в настройках.',3200);go('#prefs');return}
   drive.stack=[{id:'root',name:'Мой диск'}];await driveBrowse();
 }
 async function driveBrowse(){
@@ -1102,7 +1679,8 @@ const TABS=['home','storage','categories','prefs','web'];
 let hist=[];
 function go(h){if(location.hash===h)route();else location.hash=h}
 function back(fb){if(hist.length>1)history.back();else location.replace('#'+fb)}
-function route(){
+function route(){routeInner();renderCont()}
+function routeInner(){
   const h=location.hash.slice(1)||'home';
   if(hist.length>1&&hist[hist.length-2]===h)hist.pop();else if(hist[hist.length-1]!==h)hist.push(h);
   let m;
@@ -1116,6 +1694,67 @@ function route(){
 }
 const scopeOfTab=()=>S.tab==='home'?'fav':'storage';
 
+/* ───────── «continue reading» strip (the last comic read on any of your devices) ───────── */
+function contTarget(){
+  const l=prefs.last;if(!l)return null;
+  const c=byId(l.id);if(!c||!c.chapters.length||!c.progress)return null;
+  const p=c.progress,lastCh=c.chapters.length-1;
+  if(p.c>lastCh||(p.c===lastCh&&p.p>=c.chapters[lastCh].pages-1))return null;          /* finished: nothing to continue */
+  return c;
+}
+function renderCont(){
+  const box=$('#cont');if(!box)return;
+  const c=contTarget(),show=!!c&&$('#detail').hidden&&rd.hidden&&!S.sel;
+  box.hidden=!show;
+  if(!show)return;
+  const im=$('#contImg');
+  if(im.getAttribute('src')!==c.cover){im.removeAttribute('data-fb');if(c.cover0&&/^https?:/i.test(c.cover))im.dataset.fb=c.cover0;im.src=c.cover}
+  $('#contTitle').textContent=c.title;
+  $('#contPos').textContent=`Продолжить чтение · гл. ${c.progress.c+1}, стр. ${c.progress.p+1}`;
+  box.dataset.id=c.id;
+}
+const fbAttr=c=>c.cover0&&/^https?:/i.test(c.cover||'')?` data-fb="${esc(c.cover0)}"`:'';
+const tgl=(k,on,label,desc)=>`<div class="row"><div><div class="k">${esc(label)}</div>${desc?`<div class="d">${esc(desc)}</div>`:''}</div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-act="pref" data-k="${k}"><i></i></button></div>`;
+
+/* ───────── sync sheet and helpers ───────── */
+function syncSheet(){
+  openSheet(`<div class="sh-h"><h3>Синхронизация</h3><button class="ib" data-act="sclose" aria-label="Закрыть">${ic('close')}</button></div>
+    <p class="stline syncst"></p>
+    <div class="opts">
+      ${driveReady()?`<button class="opt pref" id="sgin" data-act="gsignin"${Sync.kind==='need'?'':' hidden'}>${ic('user')}<span><b>Войти в Google</b><small>Подтвердить вход, это нужно только один раз</small></span></button>`:''}
+      <button class="opt" data-act="syncnow">${ic('refresh')}<span><b>Синхронизировать сейчас</b><small>Обычно это происходит само, в фоне</small></span></button>
+      <button class="opt" data-act="gotoprefs">${ic('sliders')}<span><b>Настройки синхронизации</b><small>Включить, выключить, мост для постоянного входа</small></span></button>
+    </div>`);
+  Sync.paint();
+}
+function syncNowUI(){
+  if(!driveReady()){closeSheet();toast('Сначала подключите аккаунт Google в Настройках',3200);go('#prefs');return}
+  Sync.now();toast('Синхронизирую…',1500);
+}
+async function signInNow(){
+  try{await ensureToken(true);closeSheet();toast('Вход выполнен',1800);Sync.now()}
+  catch(e){toast(e.message==='blocked'||e.message==='timeout'?'Вход Google не открылся. Откройте My_topsecret на своём сайте.':'Не удалось войти: '+(e.message||'ошибка'),5000)}
+}
+
+/* ───────── start of the background work ───────── */
+let loginHinted=false;
+function startBackground(){
+  loadToken();Sync.paint();
+  if(driveReady()){
+    loadGis().catch(()=>{});
+    ensureToken(false).then(()=>Sync.kick(600)).catch(()=>{
+      Sync.need();armGestureAuth();
+      if(!loginHinted){loginHinted=true;toast('Нужно подтвердить вход в Google: нажмите на облако вверху.',5000)}
+    });
+  }
+  scanCovers();
+  setTimeout(tgBackground,1500);
+  setInterval(()=>{if(!document.hidden)Sync.kick(0)},180000);
+  setInterval(tgBackground,60000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)Sync.flush();else{Sync.kick(400);tgBackground()}});
+  window.addEventListener('online',()=>{Sync.kick(500);tgBackground();scanCovers()});
+}
+
 /* ───────── sheet (modal bottom panel) ───────── */
 function openSheet(html,o={}){const s=$('#sheet');$('#sheetBody').innerHTML=html;s.dataset.lock=o.lock?'1':'';s.hidden=false}
 function closeSheet(){const s=$('#sheet');s.hidden=true;s.dataset.lock='';$('#sheetBody').innerHTML=''}
@@ -1126,7 +1765,7 @@ function addSheet(){
     <div class="opts">
       <button class="opt ${dev?'pref':''}" data-act="addfolder">${ic('folder')}<span><b>Папка с устройства</b><small>Выберите папку с комиксами или с одним комиксом</small></span></button>
       <button class="opt" data-act="addfiles">${ic('file')}<span><b>Файлы: CBZ, ZIP или картинки</b><small>Можно выбрать несколько сразу</small></span></button>
-      <button class="opt ${dev?'':'pref'}" data-act="adddrive">${ic('cloud')}<span><b>Google Диск</b><small>${drive.token?'Выбрать папку или архив на Диске':'Сначала подключите аккаунт в настройках'}</small></span></button>
+      <button class="opt ${dev?'':'pref'}" data-act="adddrive">${ic('cloud')}<span><b>Google Диск</b><small>${driveReady()?'Выбрать папку или архив на Диске':'Сначала подключите аккаунт в настройках'}</small></span></button>
       <button class="opt" data-act="gotoweb" data-v="search">${ic('globe')}<span><b>Интернет и Telegram</b><small>Легальный поиск, загрузка по ссылке, файлы из Telegram</small></span></button>
     </div>`);
 }
@@ -1134,7 +1773,7 @@ function addSheet(){
 /* ───────── small renderers ───────── */
 const starsHTML=(n,cls='')=>`<span class="stars ${cls}" role="img" aria-label="Оценка: ${n||0} из 5">${[1,2,3,4,5].map(i=>ic('star',i<=n?'on':'')).join('')}</span>`;
 const rateHTML=c=>`<div class="stars big" role="group" aria-label="Ваша оценка">${[1,2,3,4,5].map(i=>`<button data-act="rate" data-id="${c.id}" data-n="${i}" aria-label="${i} из 5" aria-pressed="${c.rating===i}">${ic('star',i<=c.rating?'on':'')}</button>`).join('')}</div>`;
-const coverHTML=(c,cls='')=>`<div class="cover ${cls}"><img src="${c.cover}" alt="" decoding="async">${c.source==='demo'?'<span class="badge">ПРИМЕР</span>':''}${c.fav?`<span class="fav">${ic('heart','on')}</span>`:''}</div>`;
+const coverHTML=(c,cls='')=>`<div class="cover ${cls}"><img src="${esc(c.cover)}" alt="" decoding="async" referrerpolicy="no-referrer"${fbAttr(c)}>${c.source==='demo'?'<span class="badge">ПРИМЕР</span>':''}${c.fav?`<span class="fav">${ic('heart','on')}</span>`:''}</div>`;
 const cntText=n=>`${n} ${pl(n,'комикс','комикса','комиксов')}`;
 const isSel=(t,id)=>!!S.sel&&S.sel.has(t+':'+id);
 const selMark=()=>`<span class="selmark" aria-hidden="true">${ic('check')}</span>`;
@@ -1170,7 +1809,7 @@ function listHTML(d){
   if(v==='table'){
     const frows=d.folders.map(f=>{const col=okColor(f.color);
       return `<tr data-act="${S.sel?'seltog':'cd'}" data-t="f" data-id="${f.id}" data-scope="${f.scope}" tabindex="0"${selAttr('f',f.id)}><td class="tc"><span class="fico" style="--fc:${col};--fk:${textOn(col)}">${esc(f.emoji||'📁')}</span></td><td><b>${esc(f.name)}</b><br><span class="mut">${esc(folderInfo(f))}</span></td><td>—</td><td>—</td><td></td></tr>`}).join('');
-    const crows=d.comics.map(c=>`<tr data-act="${S.sel?'seltog':'open'}" data-t="c" data-id="${c.id}" tabindex="0"${selAttr('c',c.id)}><td class="tc"><img class="th" src="${c.cover}" alt="">${c.fav?`<span class="fav">${ic('heart','on')}</span>`:''}</td><td><b>${esc(c.title)}</b><br><span class="mut">${esc(c.author||'—')}</span></td><td>${esc(c.year||'—')}</td><td>${pagesOf(c)}</td><td>${starsHTML(c.rating,'sm')}</td></tr>`).join('');
+    const crows=d.comics.map(c=>`<tr data-act="${S.sel?'seltog':'open'}" data-t="c" data-id="${c.id}" tabindex="0"${selAttr('c',c.id)}><td class="tc"><img class="th" src="${esc(c.cover)}" alt="" referrerpolicy="no-referrer"${fbAttr(c)}>${c.fav?`<span class="fav">${ic('heart','on')}</span>`:''}</td><td><b>${esc(c.title)}</b><br><span class="mut">${esc(c.author||'—')}</span></td><td>${esc(c.year||'—')}</td><td>${pagesOf(c)}</td><td>${starsHTML(c.rating,'sm')}</td></tr>`).join('');
     return`<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col"><span class="sr">Обложка</span></th><th scope="col">Название</th><th scope="col">Год</th><th scope="col">Стр.</th><th scope="col">Оценка</th></tr></thead><tbody>${frows}${crows}</tbody></table></div>`;
   }
   return`<div class="grid v-${v} ${v==='detailed'?'dgrid':''} cols${n}" style="--cols:${n}">${d.folders.map(folderCard).join('')}${d.comics.map(cardHTML).join('')}</div>`;
@@ -1228,7 +1867,36 @@ function catHTML(){
 
 /* ───────── changelog ───────── */
 const CHANGELOG=[
-  {v:'0.2.1',date:'4 ноября 2026',title:'Запасной путь скачивания',now:true,groups:[
+  {v:'0.3.0',date:'4 ноября 2026',title:'Лупа, ширина, синхронизация и браузер',now:true,groups:[
+    ['Чтение',[
+      'Лупа: ползунок и кнопки «+» и «−» рядом с кнопками листания, увеличение от ×1 до ×50. Кнопка «×1» возвращает страницу. Колесо мыши с Ctrl, щипок и двойное касание работают как раньше; клавиши «+», «−», «0».',
+      'Кнопка «Ширина»: страница вписывается по боковым границам экрана, высота не важна (для манхвы). Длинная страница прокручивается вниз пальцем; дойдя до края, жест листает на следующую страницу. Настройка одна на всё приложение и все комиксы, хранится и синхронизируется. Включается и в Настройках, и клавишей «F».',
+    ]],
+    ['Продолжить чтение',[
+      'Внизу экрана тонкая полоса: маленькая обложка, название, глава и страница, стрелка. Нажмите, и откроется то место, где вы остановились. Полоса показывается для последнего прочитанного комикса на любом вашем устройстве и пропадает, когда комикс дочитан.',
+    ]],
+    ['Вход в Google',[
+      'Вход больше не нужно подтверждать при каждом открытии: токен хранится и обновляется в фоне. Если браузер всё же потребует жеста, достаточно одного нажатия на облако вверху.',
+      'Для полностью постоянного входа можно подключить мост (Cloudflare Worker, папка worker/): он хранит ключ обновления, и подтверждений не будет вовсе.',
+      'Права изменились: добавлена папка синхронизации «My_topsecret sync» (доступ только к файлам, созданным программой). Один раз Google попросит подтвердить доступ заново.',
+    ]],
+    ['Синхронизация в фоне',[
+      'Через Google Диск между устройствами идут комиксы, папки, избранное, оценки, обложки, место чтения и настройки чтения. Побеждает более свежее изменение; удаления тоже передаются.',
+      'Значок облака вверху показывает состояние: идёт обмен, всё в порядке или нужно войти. Нажмите на него, чтобы синхронизировать сразу. Включение и выключение в Настройках.',
+    ]],
+    ['Telegram в фоне',[
+      'Новые файлы из чата с ботом скачиваются сами, пока страница открыта, и сразу появляются в Хранилище, а через синхронизацию и на телефоне. Один и тот же файл не дублируется.',
+      'Файлы Telegram браузер часто не отдаёт странице (CORS): тогда файл ждёт моста или ручной загрузки на вкладке Telegram.',
+    ]],
+    ['Обложки из интернета',[
+      'При первой загрузке комикса его обложка ищется по названию в AniList, Kitsu, Open Library и Википедии. Слабые совпадения не принимаются, найденная обложка сохраняется в библиотеку. Ваши обложки и существующая библиотека не меняются сами.',
+      'Вручную: страница комикса → «Обложка из интернета» → выбор из найденных вариантов.',
+    ]],
+    ['Браузер и мост',[
+      'Вкладка «Браузер» в разделе поиска: любой адрес или запрос, назад, вперёд, обновить. Ссылки на ZIP, CBZ и другие архивы перехватываются: приложение предлагает скачать архив и положить комикс в Хранилище. Нужен мост (Cloudflare Worker); без него браузер заблокировал бы чужие сайты.',
+    ]],
+  ]},
+  {v:'0.2.1',date:'4 ноября 2026',title:'Запасной путь скачивания',groups:[
     ['Скачивание, когда сервер не пускает сайт (CORS)',[
       'Раньше при ошибке «нет связи или сайт не разрешает загрузку со страниц (CORS)» файл просто не скачивался. Теперь сайт открывает окно «Скачайте файл вручную». Нажмите кнопку скачивания у файла, затем «Выбрать файл» и укажите скачанный файл в загрузках.',
       'Дальше всё происходит само: файл проверяется, распаковывается и попадает в Хранилище в ту же папку, что и при обычной загрузке («Telegram», «Из интернета» или выбранную вами). Название, автор, год, описание, источник и лицензия сохраняются.',
@@ -1299,16 +1967,32 @@ function storageHTML(){
     <div class="chips src">${[['all','Все',comics.length],['device','Устройство',dev],['cloud','Google Диск',cl]].map(([v,l,n])=>`<button class="chip" data-act="src" data-v="${v}" aria-pressed="${S.src===v}">${l} <small>${n}</small></button>`).join('')}</div>
     <div id="tools"></div><div id="lh"></div></div>`;
 }
+const googleSig=()=>[driveReady(),Sync.kind,!!prefs.gRefresh,prefs.driveName].join('|');
+function googleHTML(){
+  return`<h3>Аккаунт Google</h3>
+      ${driveReady()?`<div class="row"><div><div class="k">${esc(prefs.driveName||'Аккаунт Google')}</div><div class="d">${Sync.kind!=='need'?(prefs.gRefresh?'Подключено. Постоянный вход через мост: подтверждать ничего не нужно.':'Подключено. Вход продлевается сам в фоне; если браузер попросит, достаточно одного нажатия на облако вверху.'):'Нужно подтвердить вход один раз.'}</div></div>${Sync.kind==='need'?`<button class="btn small" data-act="gsignin">Войти</button>`:''}</div>
+        <div class="row"><span class="d">Выйти из аккаунта на этом устройстве</span><button class="btn small" data-act="gdisc">Отключить</button></div>`
+      :`<div class="row col"><div class="d">Подключите Google Диск: он нужен для синхронизации и для чтения комиксов из облака. Нужен OAuth Client ID (Google Cloud Console, тип «Веб-приложение»); адрес сайта добавьте в «Разрешённые источники JavaScript». Программа читает ваш Диск и пишет только в свою папку «My_topsecret sync».</div>
+        <div class="field"><label for="clientId">OAuth Client ID</label><input id="clientId" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="1234567890-abc.apps.googleusercontent.com" value="${esc(prefs.clientId)}"></div>
+        <button class="btn" data-act="gconnect">${ic('user')} Подключить аккаунт Google</button></div>`}`;
+}
 function prefsHTML(){
-  const th=effTheme(),conn=!!drive.token,demos=comics.some(c=>c.source==='demo'),tg=prefs.tg;
+  const th=effTheme(),demos=comics.some(c=>c.source==='demo'),tg=prefs.tg;
   const seg=(act,cur,opts)=>`<div class="seg wide" role="group">${opts.map(([v,l,i])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${i?ic(i):''}<span>${l}</span></button>`).join('')}</div>`;
   return`<div class="gut pad"><div class="head"><div><h2>Настройки</h2></div><div class="dots"></div></div>
-    <section class="group" id="sec-google"><h3>Аккаунт Google</h3>
-      ${conn||prefs.driveName?`<div class="row"><div><div class="k">${esc(prefs.driveName||'Аккаунт Google')}</div><div class="d">${conn?'Google Диск подключён, комиксы читаются прямо из облака.':'Сессия закончилась, подключите аккаунт снова.'}</div></div>${conn?'':`<button class="btn small" data-act="gconnect">Войти</button>`}</div>
-        <div class="row"><span class="d">Выйти из аккаунта на этом устройстве</span><button class="btn small" data-act="gdisc">Отключить</button></div>`
-      :`<div class="row col"><div class="d">Подключите Google Диск, чтобы видеть обложки комиксов из облака. Нужен OAuth Client ID (Google Cloud Console, тип «Веб-приложение»); адрес сайта добавьте в «Разрешённые источники JavaScript». Диск открывается только для чтения.</div>
-        <div class="field"><label for="clientId">OAuth Client ID</label><input id="clientId" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="1234567890-abc.apps.googleusercontent.com" value="${esc(prefs.clientId)}"></div>
-        <button class="btn" data-act="gconnect">${ic('user')} Подключить аккаунт Google</button></div>`}
+    <section class="group" id="sec-sync"><h3>Синхронизация</h3>
+      <p class="stline syncst"></p>
+      ${tgl('sync',prefs.sync,'Синхронизация между устройствами','Комиксы, папки, избранное, место чтения и настройки чтения через Google Диск, в фоне.')}
+      ${tgl('tgAuto',prefs.tgAuto,'Telegram в фоне','Новые файлы из чата с ботом загружаются сами, без окон.')}
+      ${tgl('autoCover',prefs.autoCover,'Обложки из интернета','Новый комикс получает обложку, найденную по названию. Свою обложку программа не трогает.')}
+      <div class="row"><span class="d">Не ждать очередной проверки</span><button class="btn small" data-act="syncnow">${ic('refresh')} Сейчас</button></div>
+    </section>
+    <section class="group" id="sec-google" data-sig="${esc(googleSig())}">${googleHTML()}</section>
+    <section class="group" id="sec-bridge"><h3>Мост (по желанию)</h3>
+      <div class="row col"><div class="d">Маленький бесплатный Cloudflare Worker из папки worker/. Он открывает вкладку «Браузер» для любых сайтов, скачивает файлы Telegram и любые ZIP, а ещё даёт постоянный вход в Google без повторных подтверждений. Настройка описана в README.txt.</div>
+        <div class="field"><label for="pxUrl">Адрес моста</label><input id="pxUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://имя.аккаунт.workers.dev" value="${esc(prefs.proxy)}"></div>
+        <div class="field"><label for="pxKey">Ключ (KEY из настроек Worker)</label><input id="pxKey" type="password" autocomplete="off" spellcheck="false" value="${esc(prefs.proxyKey)}"></div>
+        <div class="row"><button class="btn small" data-act="pxtest">${ic('check')} Проверить</button>${driveReady()||prefs.clientId?`<button class="btn small" data-act="pxconnect">${ic('user')} Постоянный вход в Google</button>`:''}</div></div>
     </section>
     <section class="group" id="sec-web"><h3>Интернет и загрузки</h3>
       <div class="row"><div><div class="k">Поиск комиксов в интернете</div><div class="d">Internet Archive. Скачивание только для общественного достояния и свободных лицензий. Файл сам распаковывается в папку.</div></div><button class="btn small" data-act="gotoweb" data-v="search">${ic('globe')} Открыть</button></div>
@@ -1322,12 +2006,13 @@ function prefsHTML(){
     <section class="group"><h3>Оформление и чтение</h3>
       <div class="row col"><div class="k">Тема</div>${seg('theme',th,[['dark','Тёмная','moon'],['light','Светлая','sun']])}</div>
       <div class="row col"><div class="k">Направление чтения</div>${seg('rtl',prefs.rtl?'rtl':'ltr',[['ltr','Слева направо','fwd'],['rtl','Справа налево','back']])}</div>
+      ${tgl('fitW',prefs.fitW,'Страница по ширине экрана','Любая картинка занимает всю ширину, высота не важна: удобно для манхвы. Действует во всех комиксах; то же делает кнопка «Ширина» в читалке.')}
     </section>
     <section class="group"><h3>Данные</h3>
       <div class="row"><div><div class="k">Выгрузить в Excel</div><div class="d">Название, автор, обложка в низком разрешении, год, страницы, оценка, описание и теги. Сами комиксы в файл не попадают.</div></div><button class="btn small" data-act="export">${ic('download')} .xlsx</button></div>
       <div class="row"><div><div class="k">Экспортировать архивы</div><div class="d">Все комиксы с устройства одним ZIP: внутри CBZ с ComicInfo.xml, папки сохраняются. Отдельный комикс или папку выгружайте на их страницах.</div></div><button class="btn small" data-act="exportall">${ic('download')} ZIP</button></div>
       ${demos?`<div class="row"><div><div class="k">Примеры</div><div class="d">Шесть нарисованных комиксов для знакомства с приложением.</div></div><button class="btn small" data-act="rmdemo">Удалить</button></div>`:''}
-      <div class="row"><div><div class="k">Очистить библиотеку</div><div class="d">Удаляет все комиксы и папки из этого браузера. Файлы на устройстве и на Диске не затрагиваются.</div></div><button class="btn small danger" data-act="clearall">Очистить</button></div>
+      <div class="row"><div><div class="k">Очистить библиотеку</div><div class="d">Удаляет все комиксы и папки из этого браузера. Если включена синхронизация, они удалятся и на других ваших устройствах. Исходные файлы на устройстве и на Диске не затрагиваются.</div></div><button class="btn small danger" data-act="clearall">Очистить</button></div>
     </section>
     <section class="group" id="sec-versions"><h3>Версии</h3>
       <p class="d pad-s">Сейчас установлена версия ${VERSION}. Нажмите на версию, чтобы раскрыть подробное описание.</p>
@@ -1401,6 +2086,7 @@ function syncVbar(){
   vb.classList.toggle('off',prefs.view==='table');
   $$('#vbar [data-act=view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===prefs.view)));
   view.dataset.v=prefs.view;view.dataset.c=prefs.cols;
+  renderCont();
 }
 function renderTab(keep){
   const v=$('#view'),y=v.scrollTop,navTab=S.tab==='web'?'prefs':S.tab;
@@ -1442,7 +2128,7 @@ function detailHTML(c){
     ${tags.length?`<div class="tagrow">${tags.map(t=>`<button class="tag" data-act="tagq" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
     <h3 class="sec">Главы</h3>
     <ul class="chapters">${c.chapters.map((ch,i)=>`<li><button data-act="readch" data-id="${c.id}" data-ci="${i}"><span class="cn">${pr&&pr.c===i?'<i class="dot" aria-label="Вы остановились здесь"></i>':''}${esc(ch.title)}</span><span class="cp">${ch.pages} стр.</span>${ic('fwd')}</button></li>`).join('')}</ul>
-    <div class="dangerrow"><button class="btn small" data-act="edit" data-id="${c.id}">${ic('edit')} Изменить данные</button><button class="btn small" data-act="cexport" data-id="${c.id}">${ic('download')} Экспорт CBZ</button><button class="btn small danger" data-act="del" data-id="${c.id}">Удалить комикс</button></div>
+    <div class="dangerrow"><button class="btn small" data-act="edit" data-id="${c.id}">${ic('edit')} Изменить данные</button><button class="btn small" data-act="cexport" data-id="${c.id}">${ic('download')} Экспорт CBZ</button><button class="btn small" data-act="covfind" data-id="${c.id}">${ic('globe')} Обложка из интернета</button><button class="btn small danger" data-act="del" data-id="${c.id}">Удалить комикс</button></div>
   </div></div>`;
 }
 function showDetail(c){
@@ -1478,7 +2164,7 @@ async function saveEdit(form){
 }
 async function replaceCover(file){
   const c=byId($('#detail').dataset.id);if(!file||!c)return;
-  try{c.cover=await makeCover(file);await persist(c);closeSheet();refreshDetail();toast('Обложка заменена')}catch{toast('Не удалось прочитать картинку')}
+  try{if(c.cover&&!/^https?:/i.test(c.cover))c.cover0=c.cover;c.cover=await makeCover(file);c.coverSrc='user';c.coverTried=true;await persist(c);closeSheet();refreshDetail();toast('Обложка заменена')}catch{toast('Не удалось прочитать картинку')}
 }
 
 /* ───────── global search: comics, folders + app sections & utilities ───────── */
@@ -1508,8 +2194,11 @@ const UTILS=[
   {t:'Вид: иконка и описание',h:'Хранилище',k:'вид обложки название описание',i:'grid',run:()=>setView('covers')},
   {t:'Вид: подробное описание',h:'Хранилище',k:'вид подробные обложки описание',i:'detailed',run:()=>setView('detailed')},
   {t:'Обложек в ряду',h:'Хранилище',k:'ползунок количество колонок размер масштаб обложек ряд',i:'grid',run:()=>go('#storage')},
-  {t:'Чтение справа налево',h:'Чтение',k:'направление манга справа налево',i:'back',run:()=>{prefs.rtl=true;savePrefs();go('#prefs');toast('Свайп вправо листает вперёд')}},
-  {t:'Чтение слева направо',h:'Чтение',k:'направление слева направо',i:'fwd',run:()=>{prefs.rtl=false;savePrefs();go('#prefs');toast('Свайп влево листает вперёд')}},
+  {t:'Чтение справа налево',h:'Чтение',k:'направление манга справа налево',i:'back',run:()=>{prefs.rtl=true;prefs.setT=Date.now();savePrefs();Sync.kick();go('#prefs');toast('Свайп вправо листает вперёд')}},
+  {t:'Чтение слева направо',h:'Чтение',k:'направление слева направо',i:'fwd',run:()=>{prefs.rtl=false;prefs.setT=Date.now();savePrefs();Sync.kick();go('#prefs');toast('Свайп влево листает вперёд')}},
+  {t:'Синхронизировать сейчас',h:'Данные',k:'синхронизация облако диск google sync обновить между устройствами',i:'refresh',run:()=>syncNowUI()},
+  {t:'Браузер: сайты и архивы',h:'Интернет',k:'браузер сайт зип архив скачать любой адрес',i:'compass',run:()=>openWeb('browser')},
+  {t:'Страница по ширине экрана',h:'Чтение',k:'по ширине вписать манхва лента вебтун ширина',i:'fitw',run:()=>{prefs.fitW=!prefs.fitW;prefs.setT=Date.now();savePrefs();Sync.kick();go('#prefs');toast(prefs.fitW?'Страница вписывается по ширине':'Страница целиком на экране')}},
   {t:'Список версий (чейнджлог)',h:'Настройки',k:'версии чейнджлог журнал изменений что нового история обновления changelog',i:'list',run:openChangelog},
   {t:`${APP} v${VERSION}`,h:'О сайте',k:'версия о сайте название',i:'book',run:openChangelog},
   {t:'Удалить примеры',h:'Данные',k:'примеры демо удалить',i:'trash',run:()=>rmDemos(),show:()=>comics.some(c=>c.source==='demo')},
@@ -1528,7 +2217,7 @@ function runSearch(qs){
   const fl=q?folders.filter(f=>norm(f.name).includes(q)).sort((a,b)=>coll.compare(a.name,b.name)).slice(0,10):[];
   let html='';
   if(fl.length)html+=`<div class="glabel">Папки</div>`+fl.map(f=>`<button class="srow" data-act="sfolder" data-id="${f.id}" data-scope="${f.scope}"><span class="fico" style="--fc:${okColor(f.color)};--fk:${textOn(okColor(f.color))}">${esc(f.emoji||'📁')}</span><span><b>${esc(f.name)}</b><small>${f.scope==='fav'?'Избранное':'Хранилище'} · ${esc(folderInfo(f))}</small></span>${ic('fwd')}</button>`).join('');
-  if(found.length)html+=`<div class="glabel">Комиксы</div>`+found.map(c=>`<button class="srow" data-act="sopen" data-id="${c.id}"><img class="th" src="${c.cover}" alt=""><span><b>${esc(c.title)}</b><small>${esc(c.author||'Автор не указан')}${c.year?' · '+esc(c.year):''}</small></span>${ic('fwd')}</button>`).join('');
+  if(found.length)html+=`<div class="glabel">Комиксы</div>`+found.map(c=>`<button class="srow" data-act="sopen" data-id="${c.id}"><img class="th" src="${esc(c.cover)}" alt="" referrerpolicy="no-referrer"${fbAttr(c)}><span><b>${esc(c.title)}</b><small>${esc(c.author||'Автор не указан')}${c.year?' · '+esc(c.year):''}</small></span>${ic('fwd')}</button>`).join('');
   if(utils.length)html+=`<div class="glabel">${q?'Разделы и настройки':'Быстрые действия'}</div>`+utils.map(({u,i})=>`<button class="srow" data-act="sutil" data-n="${i}">${ic(u.i)}<span><b>${esc(u.t)}</b><small>${esc(u.h)}</small></span>${ic('fwd')}</button>`).join('');
   if(!html)html=`<div class="empty">${ic('search')}<h3>Ничего не найдено</h3><p>Попробуйте автора, название, жанр или слово из настроек.</p></div>`;
   box.innerHTML=html;
@@ -1542,12 +2231,12 @@ async function rmDemos(){
   if(TABS.includes(location.hash.slice(1)))renderTab(true);else go('#storage');
 }
 async function clearAll(){
-  for(const c of comics){await DB.del(c.id);dropUrls(c.id)}
-  for(const f of folders)await DB.delFolder(f.id);
+  for(const c of comics){await DB.del(c.id);dropUrls(c.id);if(c.source!=='demo')tomb('c',c.id)}
+  for(const f of folders){await DB.delFolder(f.id);tomb('f',f.id)}
   comics=[];folders=[];S.cur.storage=S.cur.fav=null;S.sel=null;prefs.seeded=true;savePrefs();toast('Библиотека очищена');renderTab(true);
 }
 async function doDelete(c){
-  await DB.del(c.id);dropUrls(c.id);comics=comics.filter(x=>x.id!==c.id);
+  await DB.del(c.id);dropUrls(c.id);comics=comics.filter(x=>x.id!==c.id);tomb('c',c.id);
   toast('Комикс удалён');location.replace('#storage');
 }
 const tryFs=()=>{try{const p=document.documentElement.requestFullscreen?.();p&&p.catch&&p.catch(()=>{})}catch{}};
@@ -1566,7 +2255,7 @@ function act(a,el,ev){
     case'fav':if(c){c.fav=!c.fav;persist(c);refreshDetail();toast(c.fav?'Добавлено в избранное':'Убрано из избранного',1600)}break;
     case'rate':if(c){const n=+el.dataset.n;c.rating=c.rating===n?0:n;persist(c);refreshDetail()}break;
     case'read':if(c){tryFs();go('#read-'+id)}break;
-    case'readch':if(c){c.progress={c:+el.dataset.ci,p:0};persist(c);tryFs();go('#read-'+id)}break;
+    case'readch':if(c){c.progress={c:+el.dataset.ci,p:0,t:Date.now()};prefs.last={id:c.id,t:c.progress.t};savePrefs();persistQuiet(c);Sync.progress();tryFs();go('#read-'+id)}break;
     case'edit':if(c)editSheet(c);break;
     case'ecover':$('#fCover').click();break;
     case'del':if(c)arm(el,'del'+id,'Нажмите ещё раз, чтобы удалить',()=>doDelete(c));break;
@@ -1579,7 +2268,7 @@ function act(a,el,ev){
     case'tagq':resetFacets();S.q.text=v;S.q.field='all';go('#categories');break;
     case'theme':setTheme(v);break;
     case'store':prefs.storage=v;savePrefs();renderTab(true);break;
-    case'rtl':prefs.rtl=v==='rtl';savePrefs();renderTab(true);break;
+    case'rtl':prefs.rtl=v==='rtl';prefs.setT=Date.now();savePrefs();Sync.kick();renderTab(true);break;
     case'gconnect':driveConnect();break;
     case'gdisc':driveDisconnect();break;
     case'export':exportXlsx();break;
@@ -1628,50 +2317,130 @@ function act(a,el,ev){
     case'tgall':tgDownloadAll();break;
     case'mpick':$('#fManual').click();break;
     case'tgoff':arm(el,'tgoff','Точно отключить?',tgDisconnect);break;
+    /* v0.3.0 */
+    case'contread':{const cc=byId($('#cont').dataset.id);if(cc){tryFs();go('#read-'+cc.id)}break}
+    case'syncinfo':syncSheet();break;
+    case'syncnow':syncNowUI();break;
+    case'gsignin':signInNow();break;
+    case'gotoprefs':closeSheet();go('#prefs');break;
+    case'pxtest':bridgeTest();break;
+    case'pxconnect':bridgeConnect();break;
+    case'pref':{
+      const k=el.dataset.k;prefs[k]=!prefs[k];
+      if(k==='fitW'){prefs.setT=Date.now();if(!rd.hidden)viewReset('top');Sync.kick()}
+      savePrefs();
+      if(k==='sync'&&prefs.sync)Sync.kick(300);
+      if(k==='tgAuto'&&prefs.tgAuto)tgBackground();
+      if(k==='autoCover'&&prefs.autoCover)scanCovers();
+      Sync.paint();if(S.tab==='prefs')renderTab(true);break}
+    case'covfind':if(c)coverPicker(c);break;
+    case'cvpick':coverPick(+el.dataset.n);break;
+    case'bback':{const B=S.web.b;if(B.i>0){B.i--;browse(B.hist[B.i],false)}break}
+    case'bfwd':{const B=S.web.b;if(B.i<B.hist.length-1){B.i++;browse(B.hist[B.i],false)}break}
+    case'breload':if(S.web.b.url)browse(S.web.b.url,false);break
+    case'bjs':S.web.b.js=!S.web.b.js;syncBrowserBar();if(S.web.b.url)browse(S.web.b.url,false);break;
+    case'fdcomic':fdComic();break;
+    case'fdsave':fdSave();break;
   }
 }
 
-/* ───────── reader: full-screen pages, swipe, pinch, double-tap zoom, bottom menu ───────── */
-const R={c:null,ci:0,pi:0,s:1,tx:0,ty:0,ui:false,tok:0};
+/* ───────── reader: full-screen pages, swipe, pinch, loupe up to ×50, fit-to-width, bottom menu ───────── */
+const R={c:null,ci:0,pi:0,s:1,z:1,tx:0,ty:0,ui:false,tok:0};
+const ZMAX=50,ZLOG=Math.log(ZMAX);
 const rd=$('#reader'),img=$('#pageImg'),stage=$('#stage');
 const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let progT;
-const saveProgressSoon=c=>{clearTimeout(progT);progT=setTimeout(()=>persist(c),600)};
-function setUI(v){R.ui=v;rd.dataset.ui=v?'on':'off';if(!v)$('#bpanel').hidden=true}
+const saveProgressSoon=c=>{clearTimeout(progT);progT=setTimeout(()=>persistQuiet(c),600)};
+function setUI(v){R.ui=v;rd.dataset.ui=v?'on':'off';if(!v){$('#bpanel').hidden=true;$('#zpanel').hidden=true}syncRowState()}
 function applyBright(){$('#dim').style.opacity=String((100-prefs.bright)/100*.9);$('#bright').value=prefs.bright}
-function resetZoom(){R.s=1;R.tx=R.ty=0;img.style.transform='';img.style.transition=''}
+
+/* Scale 1 = the whole page fits inside the screen. With «по ширине» the page is widened until it touches both side edges;
+   its top and bottom may then go beyond the screen and are scrolled. R.s is the real scale; the loupe value is R.s / baseScale(). */
+function baseScale(){
+  if(!prefs.fitW)return 1;
+  const W=stage.clientWidth,H=stage.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;
+  if(!nw||!nh||!W||!H)return 1;
+  return Math.max(1,(W*nh)/(H*nw));
+}
+const zoomOf=()=>R.s/baseScale();
+/* the page is drawn "contain" inside the stage; pan limits follow the drawn picture */
+function drawn(){
+  const W=stage.clientWidth,H=stage.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;
+  if(!nw||!nh)return{w:W,h:H};
+  const k=Math.min(W/nw,H/nh);return{w:nw*k,h:nh*k};
+}
+function bounds(){const W=stage.clientWidth,H=stage.clientHeight,d=drawn(),w=d.w*R.s,h=d.h*R.s;return{mx:Math.max(0,(w-W)/2),my:Math.max(0,(h-H)/2)}}
+const zLabel=z=>'×'+(z<9.95?z.toFixed(1).replace(/\.0$/,''):String(Math.round(z)));
+function syncRowState(){
+  const z=zoomOf();
+  const f=$('[data-act=rd-fit]'),l=$('[data-act=rd-zoom]');
+  if(f)f.setAttribute('aria-pressed',String(!!prefs.fitW));
+  if(l)l.setAttribute('aria-pressed',String(z>1.02||!$('#zpanel').hidden));
+}
+function syncZoomUI(){
+  const z=zoomOf(),zr=$('#zoomr'),zv=$('#zval');
+  if(zr)zr.value=String(Math.round(Math.log(clamp(z,1,ZMAX))/ZLOG*1000));
+  if(zv)zv.textContent=zLabel(z);
+  syncRowState();
+}
+function applyT(extraX=0){
+  const b=bounds();R.tx=clamp(R.tx,-b.mx,b.mx);R.ty=clamp(R.ty,-b.my,b.my);
+  img.style.transform=R.s===1&&!R.tx&&!R.ty&&!extraX?'':`translate(${R.tx+extraX}px,${R.ty}px) scale(${R.s})`;
+  R.z=zoomOf();syncZoomUI();
+}
+/* show the whole page at its base size; edge says which end of a tall page is shown first */
+function viewReset(edge='top'){
+  R.s=baseScale();R.tx=0;R.ty=0;img.style.transition='';
+  const b=bounds();R.ty=edge==='bottom'?-b.my:b.my;
+  applyT();
+}
+function zoomTo(s2,fx,fy,anim){
+  const base=baseScale(),s1=R.s;
+  s2=clamp(s2,base,base*ZMAX);
+  R.tx=fx-(fx-R.tx)*s2/s1;R.ty=fy-(fy-R.ty)*s2/s1;R.s=s2;
+  if(s2<=base*1.001){R.s=base;R.tx=0}
+  img.style.transition=anim&&!reduceMotion()?'transform .22s ease':'';applyT();
+  if(anim)setTimeout(()=>{img.style.transition=''},240);
+}
+const setZoom=(z,anim)=>zoomTo(baseScale()*clamp(z,1,ZMAX),0,0,anim);
+function toggleFit(){
+  prefs.fitW=!prefs.fitW;prefs.setT=Date.now();savePrefs();Sync.kick();
+  viewReset('top');syncRowState();
+  toast(prefs.fitW?'Страница вписана по ширине экрана':'Страница целиком на экране',1800);
+}
 
 async function openReader(c){
   if(!rd.hidden&&R.c&&R.c.id===c.id)return;
   R.c=c;const p=c.progress||{c:0,p:0};
   R.ci=clamp(p.c|0,0,c.chapters.length-1);R.pi=clamp(p.p|0,0,c.chapters[R.ci].pages-1);
-  rd.hidden=false;setUI(false);applyBright();resetZoom();img.removeAttribute('src');
-  await showPage(0);
+  rd.hidden=false;setUI(false);applyBright();R.s=1;R.tx=R.ty=0;img.style.transform='';img.removeAttribute('src');
+  await showPage(0,'top');
   if(!prefs.hint){prefs.hint=true;savePrefs();toast('Нажмите по центру экрана, чтобы открыть меню',3400)}
 }
 function closeReader(){
   if(rd.hidden)return;
-  clearTimeout(progT);if(R.c)persist(R.c);
+  clearTimeout(progT);if(R.c){persistQuiet(R.c);Sync.progress(true)}
   rd.hidden=true;R.tok++;R.c=null;img.removeAttribute('src');pts.clear();G=null;
   try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}
 }
-async function showPage(dir){
+async function showPage(dir,edge){
   const c=R.c,ci=R.ci,pi=R.pi,tok=++R.tok,ch=c.chapters[ci];
+  edge=edge||(dir<0?'bottom':'top');
   $('#rtitle').textContent=c.title;
   $('#rpos').textContent=`Глава ${ci+1} из ${c.chapters.length} · стр. ${pi+1} из ${ch.pages}`;
   $('#rprog').style.width=((pi+1)/ch.pages*100)+'%';
-  c.progress={c:ci,p:pi};saveProgressSoon(c);
-  resetZoom();
+  const t=Date.now();c.progress={c:ci,p:pi,t};prefs.last={id:c.id,t};savePrefs();saveProgressSoon(c);Sync.progress();
   const url=await pageUrl(c,ci,pi);
   if(tok!==R.tok)return;
   if(!url){img.removeAttribute('src');toast('Не удалось загрузить страницу',2600);return}
   if(img.getAttribute('src')!==url)await new Promise(res=>{img.onload=img.onerror=()=>res();img.src=url});
   if(tok!==R.tok)return;
-  if(dir&&img.animate&&!reduceMotion()){const d=dir*(prefs.rtl?-1:1);img.animate([{opacity:0,transform:`translateX(${d*36}px)`},{opacity:1,transform:'translateX(0)'}],{duration:190,easing:'ease-out'})}
+  viewReset(edge);
+  if(dir&&img.animate&&!reduceMotion()){const d=dir*(prefs.rtl?-1:1);try{img.animate([{opacity:0,translate:`${d*36}px 0`},{opacity:1,translate:'0 0'}],{duration:190,easing:'ease-out'})}catch{}}
   const nx=pi+1<ch.pages?[ci,pi+1]:ci+1<c.chapters.length?[ci+1,0]:null;
   if(nx)pageUrl(c,nx[0],nx[1]);
 }
-function snap(){img.style.transition='transform .16s ease';img.style.transform='';setTimeout(()=>{img.style.transition=''},180)}
+function snap(){img.style.transition='transform .16s ease';applyT();setTimeout(()=>{img.style.transition=''},180)}
 async function step(d){
   const c=R.c;let ci=R.ci,pi=R.pi+d;
   if(pi>=c.chapters[ci].pages){
@@ -1679,55 +2448,61 @@ async function step(d){
   }else if(pi<0){
     if(ci>0){ci--;pi=c.chapters[ci].pages-1;toast(c.chapters[ci].title,1600)}else{toast('Это первая страница',1500);snap();return}
   }
-  R.ci=ci;R.pi=pi;showPage(d);
+  R.ci=ci;R.pi=pi;showPage(d,d<0?'bottom':'top');
+}
+/* keys and wheel: scroll a tall page first, and turn the page only when its end is reached */
+function scrollStep(d){
+  const b=bounds();
+  if(b.my<2){step(d);return}
+  const atEnd=d>0?R.ty<=-b.my+1:R.ty>=b.my-1;
+  if(atEnd){step(d);return}
+  R.ty-=d*stage.clientHeight*.85;img.style.transition=reduceMotion()?'':'transform .18s ease';applyT();
+  setTimeout(()=>{img.style.transition=''},200);
 }
 function nextChapter(){
   const c=R.c;
-  if(R.ci+1<c.chapters.length){R.ci++;R.pi=0;showPage(1);toast(c.chapters[R.ci].title,1800)}else toast('Это последняя глава',1600);
+  if(R.ci+1<c.chapters.length){R.ci++;R.pi=0;showPage(1,'top');toast(c.chapters[R.ci].title,1800)}else toast('Это последняя глава',1600);
 }
 function readerAct(a){
   switch(a){
     case'rd-close':back('comic-'+R.c.id);break;
     case'rd-left':step(prefs.rtl?1:-1);break;
     case'rd-right':step(prefs.rtl?-1:1);break;
-    case'rd-start':R.ci=0;R.pi=0;showPage(-1);toast('С самого начала',1400);break;
-    case'rd-bright':{const p=$('#bpanel');p.hidden=!p.hidden;break}
+    case'rd-start':R.ci=0;R.pi=0;showPage(-1,'top');toast('С самого начала',1400);break;
+    case'rd-bright':{const p=$('#bpanel');$('#zpanel').hidden=true;p.hidden=!p.hidden;syncRowState();break}
+    case'rd-zoom':{const p=$('#zpanel');$('#bpanel').hidden=true;p.hidden=!p.hidden;syncZoomUI();break}
+    case'rd-fit':toggleFit();break;
+    case'rd-zplus':setZoom(zoomOf()*1.5,true);break;
+    case'rd-zminus':setZoom(zoomOf()/1.5,true);break;
+    case'rd-zreset':setZoom(1,true);break;
     case'rd-nch':nextChapter();break;
   }
 }
 function readerKey(e){
+  if(e.target&&e.target.matches&&e.target.matches('input'))return;       /* let the sliders use the arrow keys themselves */
   const r=prefs.rtl?-1:1;
   if(e.key==='Escape')back('comic-'+R.c.id);
   else if(e.key==='ArrowRight')step(r);
   else if(e.key==='ArrowLeft')step(-r);
-  else if(e.key==='PageDown'||e.key===' ')step(1);
-  else if(e.key==='PageUp')step(-1);
+  else if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')scrollStep(1);
+  else if(e.key==='ArrowUp'||e.key==='PageUp')scrollStep(-1);
+  else if(e.key==='+'||e.key==='=')setZoom(zoomOf()*1.5,true);
+  else if(e.key==='-')setZoom(zoomOf()/1.5,true);
+  else if(e.key==='0')setZoom(1,true);
+  else if(e.key==='f'||e.key==='F')toggleFit();
   else return;
   e.preventDefault();
 }
 
-/* gestures on the page: one finger swipes (or pans when zoomed), two fingers pinch, double tap zooms, tap in the middle toggles the menu */
+/* gestures on the page: one finger swipes (or pans when zoomed or when a tall page is fitted to the width), two fingers pinch,
+   double tap zooms, tap in the middle toggles the menu. At the end of a tall page one more swipe turns the page. */
 const pts=new Map();let G=null,lastTap=0,lastX=0,lastY=0,tapT=0;
 const hyp=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const midOf=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 function rel(x,y){const r=stage.getBoundingClientRect();return{x:x-(r.left+r.width/2),y:y-(r.top+r.height/2)}}
-/* the page is drawn "contain" inside the stage (small pictures are enlarged to the screen); pan limits follow the drawn picture */
-function drawn(){
-  const W=stage.clientWidth,H=stage.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;
-  if(!nw||!nh)return{w:W,h:H};
-  const k=Math.min(W/nw,H/nh);return{w:nw*k,h:nh*k};
-}
-function bounds(){const W=stage.clientWidth,H=stage.clientHeight,d=drawn(),w=d.w*R.s,h=d.h*R.s;return{mx:Math.max(0,(w-W)/2),my:Math.max(0,(h-H)/2)}}
-function applyT(){const b=bounds();R.tx=clamp(R.tx,-b.mx,b.mx);R.ty=clamp(R.ty,-b.my,b.my);img.style.transform=R.s===1&&!R.tx&&!R.ty?'':`translate(${R.tx}px,${R.ty}px) scale(${R.s})`}
-function zoomTo(s2,fx,fy,anim){
-  const s1=R.s;R.tx=fx-(fx-R.tx)*s2/s1;R.ty=fy-(fy-R.ty)*s2/s1;R.s=s2;
-  if(s2<=1.001){R.s=1;R.tx=R.ty=0}
-  img.style.transition=anim&&!reduceMotion()?'transform .22s ease':'';applyT();
-  if(anim)setTimeout(()=>{img.style.transition=''},240);
-}
 function onTap(x,y){
   const now=performance.now();
-  if(now-lastTap<300&&Math.hypot(x-lastX,y-lastY)<45){lastTap=0;clearTimeout(tapT);const f=rel(x,y);zoomTo(R.s>1.05?1:2.6,f.x,f.y,true);return}
+  if(now-lastTap<300&&Math.hypot(x-lastX,y-lastY)<45){lastTap=0;clearTimeout(tapT);const f=rel(x,y),base=baseScale();zoomTo(R.s>base*1.05?base:base*2.6,f.x,f.y,true);return}
   lastTap=now;lastX=x;lastY=y;clearTimeout(tapT);
   tapT=setTimeout(()=>{
     const r=stage.getBoundingClientRect(),fx=(x-r.left)/r.width,fy=(y-r.top)/r.height;
@@ -1737,8 +2512,8 @@ function onTap(x,y){
 stage.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
   try{stage.setPointerCapture(e.pointerId)}catch{}
-  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1)G={x0:e.clientX,y0:e.clientY,dx:0,dy:0,moved:false,pinch:false,tx0:R.tx,ty0:R.ty};
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});img.style.willChange='transform';
+  if(pts.size===1){const b=bounds();G={x0:e.clientX,y0:e.clientY,dx:0,dy:0,moved:false,pinch:false,tx0:R.tx,ty0:R.ty,atTop:R.ty>=b.my-1,atBottom:R.ty<=-b.my+1}}
   else if(pts.size===2&&G){
     const[a,b]=[...pts.values()],m=midOf(a,b);
     G.pinch=true;G.d0=hyp(a,b)||1;G.s0=R.s;G.m0=rel(m.x,m.y);G.tx0=R.tx;G.ty0=R.ty;clearTimeout(tapT);img.style.transition='';
@@ -1747,14 +2522,15 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{
   if(!pts.has(e.pointerId)||!G)return;
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const base=baseScale();
   if(pts.size>=2&&G.pinch){
-    const[a,b]=[...pts.values()],m0=midOf(a,b),m=rel(m0.x,m0.y),s=clamp(G.s0*hyp(a,b)/G.d0,1,6);
+    const[a,b]=[...pts.values()],m0=midOf(a,b),m=rel(m0.x,m0.y),s=clamp(G.s0*hyp(a,b)/G.d0,base,base*ZMAX);
     R.tx=m.x-s*((G.m0.x-G.tx0)/G.s0);R.ty=m.y-s*((G.m0.y-G.ty0)/G.s0);R.s=s;applyT();
   }else if(pts.size===1){
     G.dx=e.clientX-G.x0;G.dy=e.clientY-G.y0;
     if(Math.hypot(G.dx,G.dy)>10)G.moved=true;
-    if(R.s>1){R.tx=G.tx0+G.dx;R.ty=G.ty0+G.dy;applyT()}
-    else if(G.moved&&!G.pinch&&Math.abs(G.dx)>Math.abs(G.dy))img.style.transform=`translateX(${G.dx*.6}px)`;
+    if(R.s>base*1.03||bounds().my>=2){R.tx=G.tx0+G.dx;R.ty=G.ty0+G.dy;applyT()}
+    else if(G.moved&&Math.abs(G.dx)>Math.abs(G.dy))applyT(G.dx*.6);
   }
 });
 function pointerEnd(e,cancel){
@@ -1763,17 +2539,32 @@ function pointerEnd(e,cancel){
   if(!G)return;
   if(pts.size>0){const p=[...pts.values()][0];G.x0=p.x;G.y0=p.y;G.tx0=R.tx;G.ty0=R.ty;G.dx=G.dy=0;G.moved=true;return}
   const g=G;G=null;
-  if(cancel){if(R.s===1)snap();return}
-  if(g.pinch){if(R.s<1.06)resetZoom();return}
-  if(R.s>1){if(!g.moved)onTap(e.clientX,e.clientY);return}
-  if(g.moved&&Math.abs(g.dx)>55&&Math.abs(g.dx)>Math.abs(g.dy)*1.2){img.style.transform='';step((g.dx<0?1:-1)*(prefs.rtl?-1:1));return}
+  setTimeout(()=>{if(!pts.size)img.style.willChange=''},260);
+  const base=baseScale();
+  if(cancel){snap();return}
+  if(g.pinch){if(R.s<base*1.06){R.s=base;R.tx=0;applyT()}return}
+  if(R.s>base*1.03){if(!g.moved)onTap(e.clientX,e.clientY);return}           /* zoomed in: dragging only pans */
+  const b=bounds();
+  if(g.moved&&b.mx<2&&Math.abs(g.dx)>55&&Math.abs(g.dx)>Math.abs(g.dy)*1.2){applyT();step((g.dx<0?1:-1)*(prefs.rtl?-1:1));return}
+  if(g.moved&&b.my>=2&&Math.abs(g.dy)>60&&Math.abs(g.dy)>Math.abs(g.dx)*1.2){
+    if(g.dy<0&&g.atBottom){step(1);return}
+    if(g.dy>0&&g.atTop){step(-1);return}
+  }
   snap();
   if(!g.moved)onTap(e.clientX,e.clientY);
 }
 stage.addEventListener('pointerup',e=>pointerEnd(e,false));
 stage.addEventListener('pointercancel',e=>pointerEnd(e,true));
-stage.addEventListener('wheel',e=>{e.preventDefault();const f=rel(e.clientX,e.clientY);zoomTo(clamp(R.s*(e.deltaY<0?1.18:1/1.18),1,6),f.x,f.y,false)},{passive:false});
+let wheelT=0;
+stage.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(!e.ctrlKey&&baseScale()>1&&zoomOf()<1.03){                                          /* a fitted tall page scrolls with the wheel */
+    const n=performance.now();if(n-wheelT<260)return;wheelT=n;scrollStep(e.deltaY>0?1:-1);return}
+  const f=rel(e.clientX,e.clientY);zoomTo(R.s*(e.deltaY<0?1.18:1/1.18),f.x,f.y,false);
+},{passive:false});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
+/* a turned phone or a collapsing address bar changes the stage size: keep the loupe value and the place on the page */
+if(window.ResizeObserver)new ResizeObserver(()=>{if(rd.hidden||!img.naturalWidth)return;R.s=baseScale()*(R.z||1);applyT()}).observe(stage);
 
 /* ───────── saving files, downloads with progress ───────── */
 const safeName=(s,d='comic')=>String(s||d).replace(/[\\/:*?"<>|\u0000-\u001F]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90)||d;
@@ -1817,22 +2608,23 @@ async function isZip(blob){
 /* download an archive, check that it really is a zip/cbz, unpack it into the library */
 async function pullArchive(url,name,o={}){
   const label=o.label||name;
-  busy('Скачиваю…',label);
+  if(!o.quiet)busy('Скачиваю…',label);
+  const px=o.proxy&&proxyOn();
   let blob;
-  try{blob=await fetchBlob(url,o.fetchOpts,(got,total)=>setBusy(`${label} — ${mb(got)}${total?' из '+mb(total):''}`,total?got/total:.3))}
+  try{blob=await fetchBlob(px?viaProxy(url):url,px?{headers:proxyHeaders()}:o.fetchOpts,(got,total)=>{if(!o.quiet)setBusy(`${label} — ${mb(got)}${total?' из '+mb(total):''}`,total?got/total:.3)})}
   catch(e){
     /* the browser refused to read the file from a web page (CORS) or the network dropped: remember what to offer as a manual download */
     if(e&&e.name==='TypeError')e.manual={name,url,size:o.size||0,id:o.id||null,extra:o.extra||{},fallback:o.fallback||{}};
     throw e;
   }
   if(!await isZip(blob))throw new Error('это не архив CBZ или ZIP (форматы RAR и CBR пока не поддерживаются)');
-  setBusy('Распаковываю…',1);await wait(0);
+  if(!o.quiet){setBusy('Распаковываю…',1);await wait(0)}
   return await importZip(new File([blob],name),o.extra||{},o.fallback||{});
 }
 /* where downloaded files go: Settings choice, default is a dedicated folder */
 async function destFolder(kind){
   const d=prefs.dest||'auto';
-  if(d==='auto')return await ensureFolder(kind==='tg'?'Telegram':'Из интернета',kind==='tg'?{emoji:'📨',color:'#22B8CF'}:{emoji:'🌐',color:'#5B8DEF'});
+  if(d==='auto')return await ensureFolder(kind==='tg'?'Telegram':'Из интернета',kind==='tg'?{emoji:'📨',color:'#22B8CF',id:'fauto-tg'}:{emoji:'🌐',color:'#5B8DEF',id:'fauto-web'});
   if(d==='cur')return validFolder(S.cur.storage);
   if(d==='root')return null;
   return validFolder(d);
@@ -1921,7 +2713,7 @@ async function manualImport(fileList){
       const pool=m.items.filter(x=>!used.has(x));
       const it=pool.find(x=>x.size&&x.size===f.size)||pool.find(x=>normName(x.name)===normName(f.name))||(m.items.length===1?pool[0]:null)||null;
       if(it)used.add(it);
-      const base=(it||m.items[0]).extra||{},file=it?new File([f],it.name,{type:f.type}):f;
+      const base=Object.assign({},(it||m.items[0]).extra||{}),file=it?new File([f],it.name,{type:f.type}):f;if(!it)delete base.id;
       setBusy(file.name,.3);
       ok+=await importZip(file,Object.assign({},base,{folder:m.folder||null}),it?(it.fallback||{}):{});
       if(it&&it.id)done.push(it.id);
@@ -1964,7 +2756,7 @@ async function webLink(){
     else{
       let name=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'comic');
       if(!ARC_RE.test(name))name+='.cbz';
-      k=await pullArchive(u.href,name,{extra:{folder,source:'web',srcUrl:u.href,license:'Права подтверждены пользователем'}});
+      k=await pullArchive(u.href,name,{proxy:true,extra:{folder,source:'web',srcUrl:u.href,license:'Права подтверждены пользователем'}});
     }
     finishImport(k,folder);
   }catch(e){if(manualFallback(e,folder,'Из интернета'))return;closeSheet();toast('Не удалось скачать: '+netErr(e)+(e&&e.name==='TypeError'?'. Скачайте файл в браузере и добавьте его кнопкой «Файлы».':''),6000)}
@@ -2027,13 +2819,40 @@ async function tgCheck(){
     else toast(r.added?`Новых файлов: ${r.added}`:'Новых файлов нет',2400);
   }catch(e){toast(e.message,5200)}
 }
-async function tgGet(p,folder){
+async function tgGet(p,folder,quiet){
   if(p.size>TG_MAX)throw new Error('больше 20 МБ, бот не может скачать такой файл. Добавьте его кнопкой «Файлы»');
-  busy('Telegram…',p.name);
+  if(!quiet)busy('Telegram…',p.name);
   const f=await tgApi('getFile',{file_id:p.fid});
-  const k=await pullArchive(`${TG}/file/bot${prefs.tg.token}/${f.file_path}`,p.name,{size:p.size,id:p.id,extra:{folder,source:'telegram',license:''}});
+  /* the same file reaching two devices gets the same id, so the sync never makes a copy */
+  const base='tg'+String(p.id).replace(/[^\w-]/g,''),cid=prefs.deleted['c:'+base]?base+'x'+Date.now().toString(36):base;
+  let k=0;
+  if(!byId(cid))k=await pullArchive(`${TG}/file/bot${prefs.tg.token}/${f.file_path}`,p.name,{size:p.size,id:p.id,proxy:true,quiet,extra:{id:cid,folder,source:'telegram',license:'',bg:!!quiet}});
   prefs.tg.pending=prefs.tg.pending.filter(x=>x.id!==p.id);savePrefs();
   return k;
+}
+/* in the background: look into the bot's chat and load new files by themselves, without windows */
+let tgRun=false,tgWarned=false;
+async function tgBackground(){
+  const tg=prefs.tg;
+  if(tgRun||!prefs.tgAuto||!tg.token||!tg.chatId||document.hidden||navigator.onLine===false)return;
+  tgRun=true;
+  try{
+    let r;try{r=await tgPoll()}catch{return}
+    if(S.tab==='web'&&S.web.tab==='tg'&&r.added)renderWebBody();
+    const now=Date.now();
+    const list=tg.pending.filter(p=>p.size<=TG_MAX&&(!p.fail||(p.fail==='cors'&&proxyOn())||(p.fail==='err'&&now-(p.failT||0)>300000)));
+    if(!list.length)return;
+    const folder=await destFolder('tg');let ok=0;
+    for(const p of list){
+      try{ok+=await tgGet(p,folder,true)}
+      catch(e){
+        p.fail=e&&e.name==='TypeError'?'cors':'err';p.failT=Date.now();savePrefs();
+        if(p.fail==='cors'&&!tgWarned){tgWarned=true;toast('Файл из Telegram не скачался сам: браузер не пускает сайт к файлам Telegram. Включите мост в Настройках или скачайте вручную на вкладке Telegram.',7500)}
+      }
+    }
+    if(ok){toast(`Из Telegram добавлено: ${ok}`,3200);refreshUI();Sync.kick(1000)}
+    else if(S.tab==='web'&&S.web.tab==='tg')renderWebBody();
+  }finally{tgRun=false}
 }
 async function tgDownload(pid){
   const p=prefs.tg.pending.find(x=>x.id===pid);if(!p)return;
@@ -2186,19 +3005,19 @@ async function saveFolderForm(){
   let f=d.id?folderById(d.id):null;
   if(f){f.name=name;f.color=okColor(d.color);f.emoji=d.emoji||'📁'}
   else{f={id:uidF(),name,color:okColor(d.color),emoji:d.emoji||'📁',parent:d.parent||null,scope:d.scope,created:Date.now()};folders.push(f)}
-  await DB.saveFolder(f);
+  f.mt=Date.now();await DB.saveFolder(f);Sync.kick();
   const wasNew=!d.id;S.fd=null;closeSheet();renderTab(true);
   toast(wasNew?`Папка «${name}» создана`:'Папка сохранена',2000);
 }
 /* a folder disappears, its folders and comics move up one level */
 async function dissolveFolder(f){
   const up=f.parent||null,sc=f.scope;
-  for(const x of folders)if(x.parent===f.id){x.parent=up;await DB.saveFolder(x)}
+  for(const x of folders)if(x.parent===f.id){x.parent=up;x.mt=Date.now();await DB.saveFolder(x)}
   for(const c of comics){
     if(sc==='storage'&&c.folder===f.id){c.folder=up;await persist(c)}
     if(sc==='fav'&&c.ffolder===f.id){c.ffolder=up;await persist(c)}
   }
-  folders=folders.filter(x=>x.id!==f.id);await DB.delFolder(f.id);
+  folders=folders.filter(x=>x.id!==f.id);await DB.delFolder(f.id);tomb('f',f.id);
   if(S.cur[sc]===f.id)S.cur[sc]=up;
 }
 async function removeFolder(f){
@@ -2227,7 +3046,7 @@ async function moveTo(dest){
   for(const k of keys){
     const id=k.slice(2);
     if(k[0]==='c'){const c=byId(id);if(!c)continue;if(sc==='fav')c.ffolder=dest;else c.folder=dest;await persist(c);n++}
-    else{const f=folderById(id);if(!f)continue;if(dest&&subtreeIds(f.id).includes(dest))continue;f.parent=dest;await DB.saveFolder(f);n++}
+    else{const f=folderById(id);if(!f)continue;if(dest&&subtreeIds(f.id).includes(dest))continue;f.parent=dest;f.mt=Date.now();await DB.saveFolder(f);Sync.kick();n++}
   }
   S.sel=null;S.moveKeys=[];closeSheet();refreshDetail();
   if($('#detail').hidden)renderTab(true);
@@ -2248,7 +3067,7 @@ async function deleteSelected(){
   for(const k of[...S.sel].filter(k=>k[0]==='f')){const f=folderById(k.slice(2));if(f){await dissolveFolder(f);nf++}}
   for(const k of[...S.sel].filter(k=>k[0]==='c')){
     const c=byId(k.slice(2));if(!c)continue;
-    if(sc==='storage'){await DB.del(c.id);dropUrls(c.id);comics=comics.filter(x=>x.id!==c.id)}
+    if(sc==='storage'){await DB.del(c.id);dropUrls(c.id);comics=comics.filter(x=>x.id!==c.id);tomb('c',c.id)}
     else{c.fav=false;await persist(c)}
     nc++;
   }
@@ -2304,23 +3123,128 @@ function webTgHTML(){
   const list=tg.pending,ok=list.filter(p=>p.size<=TG_MAX);
   return`<p>Бот <b>${esc(tg.bot)}</b> привязан к вашему чату. Присылайте ему файлы CBZ или ZIP до 20 МБ (ограничение Telegram для ботов), затем нажмите «Проверить».</p>
     <div class="btnrow"><button class="btn" data-act="tgcheck">${ic('check')} Проверить новые файлы</button>${ok.length>1?`<button class="btn small" data-act="tgall">Скачать все (${ok.length})</button>`:''}</div>
-    <div class="wlist">${list.length?list.map(p=>`<div class="wrow"><div class="wi"><b>${esc(p.name)}</b><span class="d">${p.size?mb(p.size):'размер неизвестен'}${p.date?' · '+esc(new Date(p.date*1000).toLocaleString('ru')):''}</span>${p.size>TG_MAX?'<span class="lic no">больше 20 МБ</span>':''}</div>
+    <div class="wlist">${list.length?list.map(p=>`<div class="wrow"><div class="wi"><b>${esc(p.name)}</b><span class="d">${p.size?mb(p.size):'размер неизвестен'}${p.date?' · '+esc(new Date(p.date*1000).toLocaleString('ru')):''}</span>${p.size>TG_MAX?'<span class="lic no">больше 20 МБ</span>':''}${p.fail==='cors'?'<span class="lic no">ждёт моста или ручной загрузки</span>':''}</div>
       ${p.size>TG_MAX?'':`<button class="btn small" data-act="tgdl" data-n="${esc(p.id)}" aria-label="Скачать ${esc(p.name)}">${ic('download')}</button>`}</div>`).join(''):'<p class="d">Пока нет файлов. Отправьте боту CBZ или ZIP.</p>'}</div>
     <div class="btnrow"><button class="btn small danger" data-act="tgoff">Отключить бота</button></div>`;
 }
-const webBodyHTML=()=>S.web.tab==='link'?webLinkHTML():S.web.tab==='tg'?webTgHTML():webSearchHTML();
+const webBodyHTML=()=>S.web.tab==='link'?webLinkHTML():S.web.tab==='tg'?webTgHTML():S.web.tab==='browser'?webBrowserHTML():webSearchHTML();
 function renderWebBody(){
   const b=$('#wbody');if(!b)return;
   b.innerHTML=webBodyHTML();
   $$('.wtabs [data-act=wtab]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===S.web.tab)));
+  if(S.web.tab==='browser')syncBrowserBar();
 }
 function webHTML(){
-  return`<div class="gut pad"><div class="head"><div><h2>Интернет</h2><div class="sub">Только легальные источники</div></div><div class="dots"></div></div>
+  return`<div class="gut pad"><div class="head"><div><h2>Интернет</h2><div class="sub">Поиск, ссылки, Telegram и браузер</div></div><div class="dots"></div></div>
     <button class="btn small" data-act="tab" data-tab="prefs">${ic('back')} Настройки</button>
-    <div class="seg wide wtabs" role="group" aria-label="Источник">${[['search','Поиск','globe'],['link','Ссылка','link'],['tg','Telegram','send']].map(([v,l,i])=>`<button data-act="wtab" data-v="${v}" aria-pressed="${S.web.tab===v}">${ic(i)}<span>${l}</span></button>`).join('')}</div>
+    <div class="seg wide wtabs" role="group" aria-label="Источник">${[['search','Поиск','globe'],['link','Ссылка','link'],['tg','Telegram','send'],['browser','Браузер','compass']].map(([v,l,i])=>`<button data-act="wtab" data-v="${v}" aria-pressed="${S.web.tab===v}">${ic(i)}<span>${l}</span></button>`).join('')}</div>
     <div class="field wdest"><label for="wdest">Куда сохранять скачанное</label><select id="wdest">${destOptions()}</select></div>
     <div id="wbody">${webBodyHTML()}</div></div>`;
 }
+
+/* ───────── browser: any site, any archive ─────────
+   A web page cannot read other sites by itself (CORS, frame bans). With the optional bridge (Cloudflare Worker, folder worker/) the pages open
+   inside the app, and a click on an archive offers: add as a comic, or save the file to the device. Without the bridge the address opens in a new tab. */
+S.web.b={url:'',hist:[],i:-1,js:false};
+const hostOf=u=>{try{return new URL(u).host}catch{return''}};
+function nameFromUrl(u){
+  try{const x=new URL(u);let n=decodeURIComponent(x.pathname.split('/').filter(Boolean).pop()||'');if(!n)n=hostOf(u)||'file';return safeName(n,'file')}catch{return'file'}
+}
+const toUrl=s=>{
+  s=String(s||'').trim();if(!s)return'';
+  if(/^https?:\/\//i.test(s))return s;
+  if(/^[^\s/]+\.[a-z]{2,}(?:[/?#]\S*)?$/i.test(s))return'https://'+s;
+  return'https://duckduckgo.com/html/?q='+encodeURIComponent(s);
+};
+const isArchiveUrl=u=>{try{return/\.(zip|cbz)$/i.test(new URL(u).pathname)}catch{return false}};
+const bridgePageUrl=url=>`${proxyBase()}/page?url=${encodeURIComponent(url)}&js=${S.web.b.js?1:0}${prefs.proxyKey?'&k='+encodeURIComponent(prefs.proxyKey):''}`;
+function browse(url,push=true){
+  const B=S.web.b;
+  if(!proxyOn()){window.open(url,'_blank','noopener');return}
+  if(push){B.hist=B.hist.slice(0,B.i+1);B.hist.push(url);B.i=B.hist.length-1}
+  B.url=url;
+  const f=$('#bframe');
+  if(f)f.src=bridgePageUrl(url);
+  const q=$('#bq');if(q)q.value=url;
+  syncBrowserBar();
+}
+function syncBrowserBar(){
+  const B=S.web.b;
+  const bk=$('[data-act=bback]'),fw=$('[data-act=bfwd]'),js=$('[data-act=bjs]');
+  if(bk)bk.disabled=B.i<=0;if(fw)fw.disabled=B.i>=B.hist.length-1;
+  if(js)js.setAttribute('aria-pressed',String(B.js));
+}
+function openAddress(raw){
+  const u=toUrl(raw);if(!u)return;
+  if(isArchiveUrl(u)){fileSheet(u);return}
+  browse(u);
+}
+function webBrowserHTML(){
+  const B=S.web.b,on=proxyOn();
+  return`<form id="bform" class="wform"><label class="sfield">${ic('compass')}<input id="bq" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Адрес сайта, ссылка на архив или слова для поиска" value="${esc(B.url)}"></label><button class="btn" type="submit">Открыть</button></form>
+    ${on?`<div class="bnav">
+        <button class="btn small sq" data-act="bback" aria-label="Назад"${B.i<=0?' disabled':''}>${ic('back')}</button>
+        <button class="btn small sq" data-act="bfwd" aria-label="Вперёд"${B.i>=B.hist.length-1?' disabled':''}>${ic('fwd')}</button>
+        <button class="btn small sq" data-act="breload" aria-label="Обновить">${ic('refresh')}</button>
+        <button class="chip" data-act="bjs" aria-pressed="${B.js}">Скрипты сайта</button>
+        <a class="btn small" href="${esc(B.url||'#')}" target="_blank" rel="noopener noreferrer" aria-label="Открыть в новой вкладке">${ic('globe')}</a>
+      </div>
+      <iframe id="bframe" class="bfr" title="Сайт" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"${B.url?` src="${esc(bridgePageUrl(B.url))}"`:''}></iframe>
+      <p class="d wnote">Страница открывается через ваш мост в упрощённом виде: без скриптов сайта, по умолчанию. Нажмите на ссылку на ZIP или CBZ, и появится выбор: добавить в Хранилище или сохранить файл на устройство. Скачивайте только то, на что у вас есть права.</p>`
+    :`<div class="steps"><ol>
+        <li>Любой адрес откроется в новой вкладке браузера. Скачайте архив там, затем вернитесь сюда и нажмите «Выбрать файл» ниже: он распакуется в Хранилище.</li>
+        <li>Чтобы сайты и архивы открывались прямо в приложении, подключите «мост» (бесплатный Cloudflare Worker): Настройки → «Мост», инструкция в README.</li>
+        <li>Прямая ссылка на ZIP или CBZ: вставьте её выше. Если сервер разрешает, файл скачается сам.</li></ol></div>
+      <div class="btnrow"><button class="btn" data-act="mpick">${ic('upload')} Выбрать скачанный файл</button></div>`}`;
+}
+function fileSheet(url,name){
+  const nm=safeName(name||nameFromUrl(url),'archive.zip');
+  S.fileDl={url,name:nm};
+  openSheet(`<div class="sh-h"><h3>Скачать файл</h3><button class="ib" data-act="sclose" aria-label="Закрыть">${ic('close')}</button></div>
+    <p class="mut"><b>${esc(nm)}</b><br>${esc(hostOf(url))}</p>
+    <div class="opts">
+      <button class="opt pref" data-act="fdcomic">${ic('plus')}<span><b>Добавить в Хранилище как комикс</b><small>Архив распакуется, папки внутри станут главами</small></span></button>
+      <button class="opt" data-act="fdsave">${ic('download')}<span><b>Сохранить файл на устройство</b><small>Любой архив как есть, без распаковки</small></span></button>
+      <a class="opt" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ic('globe')}<span><b>Открыть в новой вкладке</b><small>Если сайт отдаёт файл только обычному браузеру</small></span></a>
+    </div>
+    <p class="d wnote">${proxyOn()?'Файл придёт через ваш мост.':'Без моста файл скачивается напрямую: это работает, только если сайт разрешает.'}</p>`);
+}
+async function fdComic(){
+  const d=S.fileDl;if(!d)return;
+  let folder=null;
+  try{
+    folder=await destFolder('web');
+    const nm=ARC_RE.test(d.name)?d.name:d.name+'.zip';
+    const k=await pullArchive(d.url,nm,{proxy:true,extra:{folder,source:'web',srcUrl:d.url,license:'Скачано пользователем'}});
+    finishImport(k,folder);
+  }catch(e){
+    if(manualFallback(e,folder,'Из интернета'))return;
+    closeSheet();
+    if(/нет картинок/.test(e.message||''))toast('В архиве нет картинок, поэтому это не комикс. Сохраните его как файл.',5200);
+    else toast('Не удалось добавить: '+netErr(e),5600);
+  }
+}
+async function fdSave(){
+  const d=S.fileDl;if(!d)return;
+  busy('Скачиваю…',d.name);
+  try{
+    const px=proxyOn();
+    const blob=await fetchBlob(px?viaProxy(d.url):d.url,px?{headers:proxyHeaders()}:undefined,(got,total)=>setBusy(`${d.name} — ${mb(got)}${total?' из '+mb(total):''}`,total?got/total:.3));
+    closeSheet();await saveBlob(blob,d.name);
+  }catch(e){
+    closeSheet();
+    toast(e&&e.name==='TypeError'?'Сайт не разрешает скачать файл со страницы. Откройте его в новой вкладке или подключите мост.':'Не удалось скачать: '+netErr(e),6200);
+  }
+}
+/* messages from the page inside the frame (sent by the script that the bridge adds) */
+window.addEventListener('message',e=>{
+  const f=$('#bframe');if(!f||e.source!==f.contentWindow)return;
+  const d=e.data||{};
+  if(d.t==='nav'&&typeof d.url==='string')browse(d.url);
+  else if(d.t==='file'&&typeof d.url==='string')fileSheet(d.url,d.name);
+  else if(d.t==='title'&&/^https?:/i.test(d.url||'')){S.web.b.url=d.url;const q=$('#bq');if(q&&document.activeElement!==q)q.value=d.url}
+  else if(d.t==='msg')toast(String(d.text||'').slice(0,200),3800);
+});
 
 /* ───────── export to Excel: a hand-built .xlsx (zip of XML parts) with low-res cover thumbnails ───────── */
 async function lowRes(dataUrl,W=80,H=120){
@@ -2384,6 +3308,7 @@ function bind(){
     else if(t.id==='qText'){S.q.text=t.value;fillList()}
     else if(t.id==='sq')runSearch(t.value);
     else if(t.id==='bright'){prefs.bright=+t.value;savePrefs();applyBright()}
+    else if(t.id==='zoomr')setZoom(Math.exp(+t.value/1000*ZLOG),false);
     else if(t.id==='wq')S.web.q=t.value;
     else if(t.id==='fName')updFolderPrev();
     else if(t.id==='fEmoji')customEmoji(t.value);
@@ -2392,6 +3317,8 @@ function bind(){
     const t=e.target;
     if(t.id==='clientId'){prefs.clientId=t.value.trim();savePrefs()}
     else if(t.id==='wdest'){prefs.dest=t.value;savePrefs()}
+    else if(t.id==='pxUrl'){prefs.proxy=t.value.trim();savePrefs()}
+    else if(t.id==='pxKey'){prefs.proxyKey=t.value.trim();savePrefs()}
     else if(t.id==='fFolder'||t.id==='fFiles'){importFiles(t.files).finally(()=>{t.value=''})}
     else if(t.id==='fManual'){manualImport(t.files).finally(()=>{t.value=''})}
     else if(t.id==='fCover'){replaceCover(t.files[0]).finally(()=>{t.value=''})}
@@ -2403,8 +3330,9 @@ function bind(){
     else if(id==='wform'){e.preventDefault();const q=$('#wq');if(q)S.web.q=q.value;wsearch(true)}
     else if(id==='lform'){e.preventDefault();webLink()}
     else if(id==='tgform'){e.preventDefault();tgSave()}
+    else if(id==='bform'){e.preventDefault();openAddress($('#bq').value)}
   });
-  document.addEventListener('error',e=>{const t=e.target;if(t&&t.matches&&t.matches('img.wth'))t.style.visibility='hidden'},true);
+  document.addEventListener('error',e=>{const t=e.target;if(!t||!t.matches)return;if(t.matches('img.wth'))t.style.visibility='hidden';else if(t.matches('img[data-fb]')&&t.dataset.fb&&t.getAttribute('src')!==t.dataset.fb)t.src=t.dataset.fb},true);
   document.addEventListener('keydown',e=>{
     if(!rd.hidden){readerKey(e);return}
     if(e.key==='Escape'){if(!$('#search').hidden)closeSearch();else if(!$('#sheet').hidden&&!$('#sheet').dataset.lock)closeSheet();else if(S.sel){S.sel=null;renderTab(true)}}
@@ -2412,7 +3340,7 @@ function bind(){
   });
   $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!e.target.dataset.lock)closeSheet()});
   window.addEventListener('hashchange',route);
-  window.addEventListener('pagehide',()=>{if(R.c)persist(R.c)});
+  window.addEventListener('pagehide',()=>{if(R.c)persistQuiet(R.c);Sync.flush()});
   if(mq.addEventListener)mq.addEventListener('change',()=>{if(S.tab==='prefs'&&!prefs.theme&&$('#detail').hidden)renderTab(true)});
   /* the cover scale follows the real size of the screen area */
   if(window.ResizeObserver)new ResizeObserver(fitView).observe($('#view'));
@@ -2436,6 +3364,7 @@ async function init(){
     await seedDemos();prefs.seeded=true;savePrefs();
   }
   route();
+  startBackground();
 }
 init();
 })();
